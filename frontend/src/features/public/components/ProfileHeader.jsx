@@ -1,7 +1,7 @@
 import { BadgeCheck, BriefcaseBusiness, CalendarPlus, CircleSlash, Info } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { AvailabilityDot, StarRating, TrustScorePill } from '@/components/domain';
+import { AvailabilityDot, FavouriteButton, StarRating, TrustScorePill } from '@/components/domain';
 import { Avatar, Badge, Button, Card } from '@/components/ui';
 import { useAuth } from '@/hooks/auth';
 import { formatDate } from '@/lib/format';
@@ -40,7 +40,10 @@ export default function ProfileHeader({ worker }) {
           {t('profile.memberSince', { date: formatDate(worker.member_since, i18n.language) })}
         </p>
       </div>
-      <BookAction worker={worker} />
+      <div className="flex flex-wrap items-center gap-2 sm:flex-col sm:items-stretch">
+        <BookAction worker={worker} />
+        <FavouriteButton worker={worker} withLabel />
+      </div>
     </Card>
   );
 }

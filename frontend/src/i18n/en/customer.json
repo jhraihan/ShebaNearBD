@@ -149,5 +149,18 @@
       "name": "Please enter your name.",
       "email": "Please enter a valid email."
     }
+  },
+  "favourites": {
+    "title": "Saved workers",
+    "subtitle": "Workers you trust, ready to book again.",
+    "viewAll": "See all ({{count}})",
+    "empty": "No saved workers yet",
+    "emptyHint": "Tap the heart on a worker's profile to save them here.",
+    "find": "Find workers",
+    "book": "Book",
+    "offline": "Not taking jobs"
+  },
+  "bookAgain": {
+    "action": "Book again"
   }
 }

@@ -87,3 +87,22 @@ class WorkerServiceArea(models.Model):
 
     def __str__(self):
         return f"{self.worker} - {self.area}"
+
+
+class FavouriteWorker(models.Model):
+    customer = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="favourite_workers"
+    )
+    worker = models.ForeignKey(
+        WorkerProfile, on_delete=models.CASCADE, related_name="favourited_by"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [
+            models.UniqueConstraint(fields=["customer", "worker"], name="unique_favourite_worker")
+        ]
+
+    def __str__(self):
+        return f"{self.customer} - {self.worker}"

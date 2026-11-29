@@ -39,6 +39,7 @@ class WorkerCardSerializer(serializers.ModelSerializer):
     skills = WorkerSkillSerializer(source="skill_links", many=True, read_only=True)
     service_areas = serializers.SerializerMethodField()
     categories = serializers.SerializerMethodField()
+    is_favourite = serializers.SerializerMethodField()
 
     class Meta:
         model = WorkerProfile
@@ -59,7 +60,11 @@ class WorkerCardSerializer(serializers.ModelSerializer):
             "categories",
             "skills",
             "service_areas",
+            "is_favourite",
         ]
+
+    def get_is_favourite(self, profile) -> bool:
+        return bool(getattr(profile, "is_favourite", False))
 
     def get_service_areas(self, profile) -> list[dict]:
         return AreaBriefSerializer([link.area for link in profile.area_links.all()], many=True).data

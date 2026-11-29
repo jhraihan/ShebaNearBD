@@ -6,6 +6,7 @@ import Badge from '@/components/ui/Badge';
 import { cn } from '@/lib/cn';
 import { formatTaka, localName } from '@/lib/format';
 import AvailabilityDot from './AvailabilityDot';
+import FavouriteButton from './FavouriteButton';
 import StarRating from './StarRating';
 import TrustScorePill from './TrustScorePill';
 
@@ -34,10 +35,11 @@ export default function WorkerCard({ worker, footer, className }) {
           </h3>
           <AvailabilityDot status={worker.availability_status} />
         </div>
-        <TrustScorePill score={worker.trust_score} isNew={worker.is_new} />
+        <FavouriteButton worker={worker} className="-my-1 -mr-2" />
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
+        <TrustScorePill score={worker.trust_score} isNew={worker.is_new} />
         {worker.review_count > 0 ? (
           <span className="inline-flex items-center gap-1 text-sm text-gray-600">
             <StarRating value={worker.avg_rating} readOnly showValue />

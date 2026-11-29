@@ -90,12 +90,16 @@ export default function NewRequestPage() {
 
   const onlyCategory = categories.length === 1 ? categories[0].id : null;
   const onlyArea = areas.length === 1 ? String(areas[0].id) : null;
+  const initialCategory =
+    onlyCategory ?? categories.find((c) => String(c.id) === params.get('category'))?.id ?? null;
+  const initialArea =
+    onlyArea ?? areas.find((a) => String(a.id) === params.get('area'))?.id?.toString() ?? null;
   useEffect(() => {
-    if (onlyCategory !== null && category === undefined) setValue('category', onlyCategory);
-  }, [onlyCategory, category, setValue]);
+    if (initialCategory !== null && category === undefined) setValue('category', initialCategory);
+  }, [initialCategory, category, setValue]);
   useEffect(() => {
-    if (onlyArea !== null) setValue('area', onlyArea);
-  }, [onlyArea, setValue]);
+    if (initialArea !== null) setValue('area', initialArea);
+  }, [initialArea, setValue]);
 
   const onSubmit = async (values) => {
     try {
