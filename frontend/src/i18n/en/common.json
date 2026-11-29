@@ -84,7 +84,8 @@
     "reports": "Reports",
     "users": "Users",
     "catalog": "Catalog",
-    "mainMenu": "Main menu"
+    "mainMenu": "Main menu",
+    "favourites": "Saved"
   },
   "upload": {
     "choose": "Choose file",
@@ -365,5 +366,13 @@
   },
   "offline": {
     "banner": "No internet. Some things will not work until you are back online."
+  },
+  "favourite": {
+    "add": "Save {{name}}",
+    "remove": "Remove {{name}} from saved",
+    "save": "Save",
+    "saved": "Saved",
+    "added": "Worker saved",
+    "removed": "Removed from saved"
   }
 }

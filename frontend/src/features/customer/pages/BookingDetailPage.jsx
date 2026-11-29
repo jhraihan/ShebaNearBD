@@ -5,6 +5,7 @@ import { getErrorMessage } from '@/api/errors';
 import { StatusTag, StatusTimeline, TrustScorePill } from '@/components/domain';
 import { Alert, Avatar, Button, Card, ErrorState, LoadingState, PageHeader } from '@/components/ui';
 import { useBooking } from '@/hooks/bookings';
+import BookAgainButton from '../components/BookAgainButton';
 import BookingActions from '../components/BookingActions';
 import RequestSummaryCard from '../components/RequestSummaryCard';
 
@@ -54,6 +55,7 @@ export default function BookingDetailPage() {
             {t('detail.call', { name: worker.display_name })}
           </Button>
         )}
+        <BookAgainButton booking={booking} size="lg" />
       </Card>
 
       {!booking.contact_visible && booking.status === 'PENDING' && (

@@ -7,29 +7,33 @@ import { EmptyState, ErrorState, LoadingState, PageHeader, Pagination } from '@/
 import { useBookings } from '@/hooks/bookings';
 import { cn } from '@/lib/cn';
 import { formatDate, localName } from '@/lib/format';
+import BookAgainButton from '../components/BookAgainButton';
 
 const TABS = ['active', 'past'];
 
-export function BookingRow({ booking }) {
+export function BookingRow({ booking, showBookAgain = false }) {
   const { t, i18n } = useTranslation('customer');
   const { request } = booking;
   return (
-    <Link
-      to={`/customer/bookings/${booking.id}`}
-      className="flex flex-wrap items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4 hover:border-brand-300"
-    >
+    <div className="relative flex flex-wrap items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4 hover:border-brand-300">
       <CategoryIcon name={request.category_detail.icon} className="size-8 text-brand-600" />
       <div className="min-w-0 flex-1">
-        <p className="font-semibold text-gray-900">
+        <Link
+          to={`/customer/bookings/${booking.id}`}
+          className="font-semibold text-gray-900 after:absolute after:inset-0"
+        >
           {localName(request.category_detail, i18n.language)}
-        </p>
+        </Link>
         <p className="text-sm text-gray-600">
           {booking.worker.display_name} · {formatDate(request.preferred_date, i18n.language)} ·{' '}
           {t(`common:booking.slots.${request.preferred_slot}`)}
         </p>
       </div>
       <StatusTag status={booking.status} size="sm" />
-    </Link>
+      {showBookAgain && (
+        <BookAgainButton booking={booking} size="sm" className="relative z-10 w-full sm:w-auto" />
+      )}
+    </div>
   );
 }
 
@@ -74,7 +78,7 @@ export default function MyBookingsPage() {
         <>
           <div className="space-y-3">
             {data.results.map((booking) => (
-              <BookingRow key={booking.id} booking={booking} />
+              <BookingRow key={booking.id} booking={booking} showBookAgain={scope === 'past'} />
             ))}
           </div>
           <Pagination page={page} count={data.count} onPageChange={setPage} />

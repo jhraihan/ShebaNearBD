@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import WorkerProfile, WorkerServiceArea, WorkerSkill
+from .models import FavouriteWorker, WorkerProfile, WorkerServiceArea, WorkerSkill
 
 
 class WorkerSkillInline(admin.TabularInline):
@@ -38,3 +38,10 @@ class WorkerProfileAdmin(admin.ModelAdmin):
         "last_active_at",
     )
     inlines = [WorkerSkillInline, WorkerServiceAreaInline]
+
+
+@admin.register(FavouriteWorker)
+class FavouriteWorkerAdmin(admin.ModelAdmin):
+    list_display = ("customer", "worker", "created_at")
+    search_fields = ("customer__phone", "worker__display_name")
+    raw_id_fields = ("customer", "worker")

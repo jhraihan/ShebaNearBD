@@ -7,7 +7,7 @@ from rest_framework import serializers
 
 from apps.catalog.models import Area, Skill
 
-from .models import WorkerProfile, WorkerServiceArea, WorkerSkill
+from .models import FavouriteWorker, WorkerProfile, WorkerServiceArea, WorkerSkill
 
 PHOTO_MAX_SIZE = 800
 PHOTO_MAX_BYTES = 5 * 1024 * 1024
@@ -31,6 +31,14 @@ def profile_for(user):
         user=user, defaults={"display_name": user.full_name}
     )
     return profile
+
+
+def add_favourite(customer, worker):
+    FavouriteWorker.objects.get_or_create(customer=customer, worker=worker)
+
+
+def remove_favourite(customer, worker):
+    FavouriteWorker.objects.filter(customer=customer, worker=worker).delete()
 
 
 def is_setup_complete(profile):

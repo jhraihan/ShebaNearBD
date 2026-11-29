@@ -1,5 +1,6 @@
 export { default as AvailabilityDot } from './AvailabilityDot';
 export { default as CategoryIcon } from './CategoryIcon';
+export { default as FavouriteButton } from './FavouriteButton';
 export { default as NewJobAlert } from './NewJobAlert';
 export { default as NotificationItem } from './NotificationItem';
 export { default as OfflineBanner } from './OfflineBanner';

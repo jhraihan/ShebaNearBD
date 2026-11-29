@@ -1,8 +1,10 @@
-from django.db.models import Exists, OuterRef, Prefetch
+from django.db.models import Exists, OuterRef, Prefetch, Subquery
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
 from drf_spectacular.utils import extend_schema, inline_serializer
 from rest_framework import status, viewsets
+from rest_framework.decorators import action
 from rest_framework.filters import OrderingFilter
 from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import AllowAny
@@ -12,11 +14,11 @@ from rest_framework.views import APIView
 from apps.bookings.models import Booking
 from apps.bookings.serializers import BookingSerializer
 from apps.trust.services import recalculate
-from common.permissions import IsWorker
+from common.permissions import IsCustomer, IsWorker, has_role
 
 from . import services
 from .filters import StemmedSearchFilter, WorkerFilter
-from .models import WorkerProfile, WorkerServiceArea, WorkerSkill
+from .models import FavouriteWorker, WorkerProfile, WorkerServiceArea, WorkerSkill
 from .serializers import (
     AreaIdsSerializer,
     MyWorkerProfileSerializer,
@@ -42,6 +44,16 @@ def with_relations(queryset):
 
 def visible_workers():
     return WorkerProfile.objects.filter(user__is_active=True, user__is_suspended=False)
+
+
+def favourites_of(user):
+    return FavouriteWorker.objects.filter(customer=user, worker=OuterRef("pk"))
+
+
+def with_favourite_flag(queryset, user):
+    if not has_role(user, ("CUSTOMER",)):
+        return queryset
+    return queryset.annotate(is_favourite=Exists(favourites_of(user)))
 
 
 class WorkerViewSet(viewsets.ReadOnlyModelViewSet):
@@ -71,10 +83,35 @@ class WorkerViewSet(viewsets.ReadOnlyModelViewSet):
             has_skill = WorkerSkill.objects.filter(worker=OuterRef("pk"))
             has_area = WorkerServiceArea.objects.filter(worker=OuterRef("pk"))
             queryset = queryset.filter(Exists(has_skill), Exists(has_area)).distinct()
-        return with_relations(queryset)
+        return with_relations(with_favourite_flag(queryset, self.request.user))
 
     def get_serializer_class(self):
-        return WorkerCardSerializer if self.action == "list" else WorkerPublicSerializer
+        if self.action in ("list", "favourites"):
+            return WorkerCardSerializer
+        return WorkerPublicSerializer
+
+    @extend_schema(responses=WorkerCardSerializer(many=True))
+    @action(detail=False, permission_classes=[IsCustomer], filter_backends=[])
+    def favourites(self, request):
+        saved_at = Subquery(favourites_of(request.user).values("created_at")[:1])
+        queryset = (
+            visible_workers()
+            .annotate(saved_at=saved_at, is_favourite=Exists(favourites_of(request.user)))
+            .filter(saved_at__isnull=False)
+            .order_by("-saved_at")
+        )
+        page = self.paginate_queryset(with_relations(queryset))
+        serializer = WorkerCardSerializer(page, many=True, context={"request": request})
+        return self.get_paginated_response(serializer.data)
+
+    @extend_schema(request=None, responses={204: None})
+    @action(detail=True, methods=["put", "delete"], permission_classes=[IsCustomer])
+    def favourite(self, request, pk=None):
+        if request.method == "PUT":
+            services.add_favourite(request.user, get_object_or_404(visible_workers(), pk=pk))
+        else:
+            services.remove_favourite(request.user, get_object_or_404(WorkerProfile, pk=pk))
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 def _my_profile_response(request, profile):

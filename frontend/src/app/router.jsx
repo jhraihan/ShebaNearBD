@@ -27,6 +27,7 @@ const MyBookingsPage = lazy(() => import('@/features/customer/pages/MyBookingsPa
 const BookingDetailPage = lazy(() => import('@/features/customer/pages/BookingDetailPage'));
 const ReviewFormPage = lazy(() => import('@/features/customer/pages/ReviewFormPage'));
 const NotificationsPage = lazy(() => import('@/features/customer/pages/NotificationsPage'));
+const FavouritesPage = lazy(() => import('@/features/customer/pages/FavouritesPage'));
 const AccountSettingsPage = lazy(() => import('@/features/customer/pages/AccountSettingsPage'));
 
 const WorkerHomePage = lazy(() => import('@/features/worker/pages/WorkerHomePage'));
@@ -97,6 +98,7 @@ export const routes = [
           { index: true, element: <CustomerDashboardPage /> },
           { path: 'requests/new', element: <NewRequestPage /> },
           { path: 'requests/:id/matches', element: <MatchResultsPage /> },
+          { path: 'favourites', element: <FavouritesPage /> },
           { path: 'bookings', element: <MyBookingsPage /> },
           { path: 'bookings/:id', element: <BookingDetailPage /> },
           { path: 'bookings/:id/review', element: <ReviewFormPage /> },

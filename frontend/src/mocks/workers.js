@@ -61,6 +61,7 @@ function buildWorker(id, name, skillSlugs, areaSlugs, extra = {}) {
     avg_rating: 0,
     review_count: 0,
     member_since: '2026-03-01T10:00:00Z',
+    is_favourite: false,
     skills: workerSkills,
     service_areas: areaSlugs.map((slug) => {
       const { id: areaId, name_en, name_bn } = areaBySlug[slug];

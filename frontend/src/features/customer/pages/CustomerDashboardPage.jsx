@@ -5,6 +5,7 @@ import { useAuth } from '@/hooks/auth';
 import { useBookings, useServiceRequests } from '@/hooks/bookings';
 import { Button, Card, EmptyState, ErrorState, LoadingState } from '@/components/ui';
 import { localName } from '@/lib/format';
+import SavedWorkersCard from '../components/SavedWorkersCard';
 import { BookingRow } from './MyBookingsPage';
 
 export default function CustomerDashboardPage() {
@@ -80,6 +81,8 @@ export default function CustomerDashboardPage() {
           ))}
         </ul>
       </Card>
+
+      <SavedWorkersCard />
     </div>
   );
 }
