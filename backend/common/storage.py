@@ -1,7 +1,8 @@
 import os
 
 from django.conf import settings
-from django.core.files.storage import FileSystemStorage
+from django.core.files.storage import FileSystemStorage, storages
+from storages.backends.s3 import S3Storage
 
 
 class PrivateStorage(FileSystemStorage):
@@ -18,8 +19,10 @@ class PrivateStorage(FileSystemStorage):
         return None
 
 
-_private = PrivateStorage()
+class PrivateBucketStorage(S3Storage):
+    def url(self, name, parameters=None, expire=None, http_method=None):
+        raise ValueError("Private files have no public URL.")
 
 
 def private_storage():
-    return _private
+    return storages["private"]
