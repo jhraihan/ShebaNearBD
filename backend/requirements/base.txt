@@ -7,3 +7,5 @@ django-cors-headers==4.9.0
 django-environ==0.14.0
 Pillow==13.0.0
 psycopg[binary]==3.3.6
+django-storages[s3]==1.14.6
+boto3==1.44.13

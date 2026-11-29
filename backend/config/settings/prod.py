@@ -1,7 +1,9 @@
 from django.core.exceptions import ImproperlyConfigured
 
+from common.buckets import bucket_storages
+
 from .base import *  # noqa: F403
-from .base import MIDDLEWARE, SECRET_KEY, env
+from .base import MIDDLEWARE, SECRET_KEY, STORAGES, env
 
 DEBUG = False
 
@@ -15,9 +17,22 @@ MIDDLEWARE = [
 ]
 
 STORAGES = {
-    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    **STORAGES,
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
+
+if env("S3_ENDPOINT_URL", default=""):
+    STORAGES.update(
+        bucket_storages(
+            endpoint=env("S3_ENDPOINT_URL"),
+            region=env("S3_REGION"),
+            access_key=env("S3_ACCESS_KEY_ID"),
+            secret_key=env("S3_SECRET_ACCESS_KEY"),
+            public_bucket=env("S3_PUBLIC_BUCKET", default="public-media"),
+            private_bucket=env("S3_PRIVATE_BUCKET", default="private-media"),
+            public_domain=env("S3_PUBLIC_DOMAIN"),
+        )
+    )
 
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

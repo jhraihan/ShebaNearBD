@@ -20,7 +20,7 @@ Status of each item for v1.0. "Test" names the automated test that proves it, wh
 | Every endpoint has an explicit permission | Done | `common.permissions`; reviewed per view. |
 | Participants only see their own bookings | Done | Querysets filtered by user; others get 404. `tests/bookings/test_access_and_matching.py` |
 | Address and phone hidden until a booking is accepted | Done | `contact_visible`. `tests/bookings` |
-| Verification documents are private | Done | Stored outside `MEDIA_ROOT`, random file names, no public URL; streamed only to the owner and admins with `Cache-Control: private, no-store`. `tests/verification/test_review.py` |
+| Verification documents are private | Done | Stored in a separate private bucket (or outside `MEDIA_ROOT` locally), random file names, no public URL; streamed only to the owner and admins with `Cache-Control: private, no-store`. `tests/verification/test_review.py` |
 | Admin-only actions | Done | Approve/reject, resolve reports, suspend, reset credentials, onboarding, stats. Tested per app. |
 | Admins cannot suspend or reset themselves | Done | `tests/accounts/test_admin_users.py` |
 | Reporter identity hidden from the reported person | Done | Only admins see `reporter`. `tests/reports/test_create.py` |
@@ -49,4 +49,4 @@ Status of each item for v1.0. "Test" names the automated test that proves it, wh
 
 - No SMS one-time code at registration (PRD Q2).
 - No automatic malware scan of uploaded PDFs; admins open them in the browser viewer only.
-- Free hosting stores uploads on an ephemeral disk (see `DEPLOY.md`).
+- Uploads stay on an ephemeral disk until Supabase storage is connected (see `DEPLOY.md`).

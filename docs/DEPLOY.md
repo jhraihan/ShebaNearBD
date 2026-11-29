@@ -23,30 +23,68 @@ The booking timeouts (24 h to answer a request, 72 h to confirm a finished job) 
 3. **Fill the private values** in the Render dashboard (they are marked `sync: false`):
    - `SUPPORT_PHONE`, `SUPPORT_WHATSAPP` on `skillpass-api` — shown on the worker Help screen.
    - `VITE_TUTORIAL_VIDEO_URL` on `skillpass-web` — optional YouTube or `.mp4` link.
-4. **Create an admin.** Open the `skillpass-api` *Shell* tab and run:
+4. **Connect file storage** (keeps worker photos and NID documents across deploys). See [Supabase file storage](#supabase-file-storage) below.
+5. **Create an admin.** Open the `skillpass-api` *Shell* tab and run:
    ```bash
    python manage.py createsuperuser
    ```
    Give the account the admin role in Django admin (`/admin/`) or run
    `python manage.py shell -c "from apps.accounts.models import User; User.objects.filter(is_superuser=True).update(role='ADMIN')"`.
-5. **Optional demo data** (only for a demo database):
+6. **Optional demo data** (only for a demo database):
    ```bash
    python manage.py seed_demo --yes
    ```
    It prints the demo phone numbers, passwords and PINs. Change or remove these accounts before real users join.
-6. **Turn on the timeouts job.** In GitHub: *Settings* → *Secrets and variables* → *Actions* → add:
+7. **Turn on the timeouts job.** In GitHub: *Settings* → *Secrets and variables* → *Actions* → add:
    - `API_URL` = `https://skillpass-api-e339.onrender.com/api/v1`
    - `CRON_TOKEN` = the value Render generated for `CRON_TOKEN` on `skillpass-api`
 
    Run it once by hand from the *Actions* tab (*Booking timeouts* → *Run workflow*) and check it returns `{"expired": …, "auto_closed": …}`.
-7. **Smoke test.** Open the web URL, register a customer and a worker, book, accept, complete, confirm, review. Check `/api/docs/` loads.
+8. **Smoke test.** Open the web URL, register a customer and a worker, book, accept, complete, confirm, review. Check `/api/docs/` loads.
 
 ## Things to know about the free plan
 
 - **Sleeping.** The free API sleeps after ~15 minutes without traffic; the first request then takes up to a minute. The timeouts job also wakes it.
-- **Uploaded files are not permanent.** Worker photos and verification documents are stored on the service's disk, which is wiped on every deploy or restart. For anything beyond a demo, add a Render persistent disk and set `MEDIA_ROOT` and `PRIVATE_MEDIA_ROOT` to folders on it (for example `/var/data/media` and `/var/data/private`).
+- **Uploads need Supabase.** Without the `S3_*` variables, worker photos and verification documents go to the service's disk, which is wiped on every deploy or restart.
 - **Database expiry.** Free Render databases expire after a limited time. Export data you want to keep (`pg_dump`).
-- `SERVE_MEDIA=true` lets Django serve public photos itself. That is fine for a demo; a larger deployment should use object storage or a CDN.
+- `SERVE_MEDIA=true` lets Django serve photos from its own disk. It only matters while Supabase storage is not set up.
+
+## Supabase file storage
+
+Photos and documents are stored in [Supabase Storage](https://supabase.com) through its S3-compatible API. The free plan gives 1 GB and needs no card.
+
+| Bucket | Public | Holds | How it is read |
+|---|---|---|---|
+| `public-media` | Yes | Worker profile photos | Direct public URL |
+| `private-media` | No | NID and skill documents | Only through the API, by the owner or an admin |
+
+1. **Create a project.** In Supabase: *New project*. Pick the region *Southeast Asia (Singapore)*, closest to Bangladesh.
+2. **Create the buckets.** *Storage* → *New bucket*:
+   - `public-media` with *Public bucket* **on**.
+   - `private-media` with *Public bucket* **off**.
+3. **Create an access key.** *Project Settings* → *Storage* → *S3 Connection*. Copy the *Endpoint* and *Region*. Under *S3 Access Keys* click *New access key* and copy both values. The secret is shown only once.
+4. **Set the variables** on `skillpass-api` in Render (*Environment*), then save and redeploy:
+
+   | Variable | Value |
+   |---|---|
+   | `S3_ENDPOINT_URL` | The endpoint, e.g. `https://<project-ref>.storage.supabase.co/storage/v1/s3` |
+   | `S3_REGION` | The region, e.g. `ap-southeast-1` |
+   | `S3_ACCESS_KEY_ID` | Access key ID |
+   | `S3_SECRET_ACCESS_KEY` | Secret access key |
+   | `S3_PUBLIC_DOMAIN` | `<project-ref>.supabase.co/storage/v1/object/public` (no `https://`, no trailing slash) |
+   | `S3_PUBLIC_BUCKET` | Optional, default `public-media` |
+   | `S3_PRIVATE_BUCKET` | Optional, default `private-media` |
+
+   `<project-ref>` is the ID in your Supabase project URL.
+5. **Check it.** Upload a worker photo, then open the photo. Its URL should start with `https://<project-ref>.supabase.co/storage/v1/object/public/public-media/`. Submit a verification document and open it from the admin queue.
+
+Storage is switched on only when `S3_ENDPOINT_URL` is set. Without it, files go to the local disk, as in development.
+
+The S3 access key can read and write every bucket and bypasses Supabase row-level security. Keep it only in Render. Never commit it, and never put it in a `VITE_*` variable, because those are visible in the browser. If it leaks, delete the key in Supabase and create a new one.
+
+Files uploaded before storage was connected are not moved. Their database rows still point to files that no longer exist, so those workers need to upload their photo again.
+
+Free Supabase projects pause after a week without activity. Restore the project from the Supabase dashboard if uploads stop working.
 
 ## Running the production settings locally
 
