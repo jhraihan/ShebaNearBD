@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Outlet } from 'react-router';
+import { Link, Outlet } from 'react-router';
 import { useAuth } from '@/app/auth-context';
 import LanguageSwitcher from '@/components/app/LanguageSwitcher';
 import Logo from '@/components/app/Logo';
@@ -27,7 +27,6 @@ export default function CustomerLayout() {
     { to: '/customer/requests/new', label: t('nav.newRequest'), icon: PlusCircle },
     { to: '/customer/bookings', label: t('nav.bookings'), icon: CalendarCheck },
     { to: '/customer/favourites', label: t('nav.favourites'), icon: Heart },
-    { to: '/account', label: t('nav.account'), icon: UserRound },
   ];
 
   return (
@@ -37,6 +36,14 @@ export default function CustomerLayout() {
           <Logo to="/customer" compact />
           <div className="ml-auto flex items-center gap-1">
             <NotificationBell />
+            <Link
+              to="/account"
+              aria-label={t('nav.account')}
+              title={t('nav.account')}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-2xl text-gray-700 transition hover:bg-brand-50 hover:text-brand-700"
+            >
+              <UserRound className="size-5" aria-hidden="true" />
+            </Link>
             <LanguageSwitcher />
             <button
               type="button"
