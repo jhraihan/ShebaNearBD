@@ -9,4 +9,4 @@ def test_openapi_schema_is_served(api_client):
     response = api_client.get("/api/schema/")
 
     assert response.status_code == 200
-    assert b"ShebaNear API" in response.content
+    assert b"ShebaNearBD API" in response.content

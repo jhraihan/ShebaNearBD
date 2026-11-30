@@ -1,6 +1,6 @@
-# ShebaNear: Roadmap for Advanced Features, AI Assistant and Voice
+# ShebaNearBD: Roadmap for Advanced Features, AI Assistant and Voice
 
-This plan lists features that would take ShebaNear from "find a worker and book them" to a complete,
+This plan lists features that would take ShebaNearBD from "find a worker and book them" to a complete,
 friendly service platform. It also gives a step-by-step design for two bigger additions: an **AI
 assistant (chatbot)** and a **voice service**.
 
@@ -209,7 +209,7 @@ def run_tool(user, name, arguments):
 **Step 4: system prompt**
 
 Keep it in `apps/assistant/prompts.py`. Key points:
-- "You are the ShebaNear assistant. Reply in the user's language (Bengali or English), in short,
+- "You are the ShebaNearBD assistant. Reply in the user's language (Bengali or English), in short,
   simple sentences."
 - "Use tools for facts about workers, services and bookings. Never invent workers, prices or
   statuses."
@@ -234,7 +234,7 @@ from apps.assistant.tools import TOOL_DEFINITIONS
 
 
 class Command(BaseCommand):
-    help = "Create the ShebaNear assistant agent and its environment once."
+    help = "Create the ShebaNearBD assistant agent and its environment once."
 
     def handle(self, *args, **options):
         client = anthropic.Anthropic()
@@ -243,7 +243,7 @@ class Command(BaseCommand):
             config={"type": "cloud", "networking": {"type": "limited"}},
         )
         agent = client.beta.agents.create(
-            name="ShebaNear Assistant",
+            name="ShebaNearBD Assistant",
             model="claude-opus-5-5",
             system=SYSTEM_PROMPT,
             tools=TOOL_DEFINITIONS,

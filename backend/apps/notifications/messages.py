@@ -44,8 +44,11 @@ TEMPLATES = {
         "en": ("Job closed: {category}", "The customer did not answer, so the job was closed."),
     },
     N.BOOKING_DISPUTED: {
-        "bn": ("কাজ নিয়ে সমস্যা জানানো হয়েছে", "{category} — সেবানিয়ার টিম দেখবে।"),
-        "en": ("A problem was reported with a job", "{category} — the ShebaNear team will check."),
+        "bn": ("কাজ নিয়ে সমস্যা জানানো হয়েছে", "{category} — সেবানিয়ার বিডি টিম দেখবে।"),
+        "en": (
+            "A problem was reported with a job",
+            "{category} — the ShebaNearBD team will check.",
+        ),
     },
     N.DISPUTE_RESOLVED: {
         "bn": ("সমস্যার সমাধান হয়েছে: {category}", "{reason}"),

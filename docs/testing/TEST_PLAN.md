@@ -1,6 +1,6 @@
 # Test plan
 
-ShebaNear v1.0 — what is tested, how, and what "done" means.
+ShebaNearBD v1.0 — what is tested, how, and what "done" means.
 
 ## 1. Scope
 

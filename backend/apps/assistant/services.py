@@ -107,7 +107,7 @@ def _new_conversation(user, now):
     session = client().beta.sessions.create(
         agent=settings.ASSISTANT_AGENT_ID,
         environment_id=settings.ASSISTANT_ENVIRONMENT_ID,
-        title=f"ShebaNear user {user.pk}",
+        title=f"ShebaNearBD user {user.pk}",
         metadata={"user_id": str(user.pk), "role": user.role},
         budget={
             "type": "limit",

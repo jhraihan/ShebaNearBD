@@ -250,7 +250,7 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "description": "How ShebaNear is doing and what needs your attention.",
+    "description": "How ShebaNearBD is doing and what needs your attention.",
     "period": "Time period",
     "days": "{{value}} days",
     "queues": {

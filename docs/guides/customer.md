@@ -35,7 +35,7 @@ If you do not confirm within 72 hours, the job closes automatically.
 ## 4. Confirm or report a problem
 
 - **Confirm** only when the work is really finished. This adds a verified job to the worker's history.
-- **Report a problem** opens a dispute. Explain what is wrong. The ShebaNear team checks the job history and decides; both of you get a notification with the result.
+- **Report a problem** opens a dispute. Explain what is wrong. The ShebaNearBD team checks the job history and decides; both of you get a notification with the result.
 
 ## 5. Write a review
 

@@ -139,7 +139,7 @@
     "cancelLabel": "Reason for cancelling",
     "problem": "Report a problem",
     "problemTitle": "Report a problem",
-    "problemMessage": "ShebaNear support will look into it.",
+    "problemMessage": "ShebaNearBD support will look into it.",
     "problemLabel": "What went wrong?",
     "saved": "Saved"
   },
@@ -158,7 +158,7 @@
     "title": "Help",
     "call": "Call support",
     "whatsapp": "WhatsApp support",
-    "whatsappText": "Hello, I need help with ShebaNear.",
+    "whatsappText": "Hello, I need help with ShebaNearBD.",
     "hours": "We answer every day, {{hours}}",
     "questionsTitle": "Common questions",
     "listen": "Listen",
@@ -173,7 +173,7 @@
       },
       "payment": {
         "q": "How do I get paid?",
-        "a": "The customer pays you directly in cash or mobile money. ShebaNear takes no money."
+        "a": "The customer pays you directly in cash or mobile money. ShebaNearBD takes no money."
       },
       "trust": {
         "q": "How does my trust score grow?",
@@ -184,7 +184,7 @@
         "a": "Open My documents and send a clear photo of both sides of your NID."
       }
     },
-    "videoTitle": "Watch how to use ShebaNear"
+    "videoTitle": "Watch how to use ShebaNearBD"
   },
   "voice": {
     "home_one": "You have {{count}} new job request. Tap the green card to see it.",
