@@ -10,6 +10,7 @@ import { useAuth, useRegister } from '@/hooks/auth';
 import { homePathForRole } from '@/lib/constants';
 import { applyServerErrors, fieldError } from '@/lib/forms';
 import { isValidBdPhone, MIN_PASSWORD_LENGTH, pinError } from '@/lib/validation';
+import AuthShell from '../components/AuthShell';
 
 const schema = z
   .object({
@@ -82,10 +83,10 @@ export default function RegisterPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-md px-4 py-10">
-      <Card className="space-y-6">
+    <AuthShell>
+      <Card className="glass-strong space-y-6 rounded-[2rem] sm:p-8">
         <div>
-          <h1 className="text-2xl font-bold text-navy-700">{t('register.title')}</h1>
+          <h1 className="text-3xl font-extrabold text-ink-900">{t('register.title')}</h1>
           <p className="mt-1 text-gray-600">{t('register.subtitle')}</p>
         </div>
 
@@ -173,6 +174,6 @@ export default function RegisterPage() {
           </Link>
         </p>
       </Card>
-    </div>
+    </AuthShell>
   );
 }

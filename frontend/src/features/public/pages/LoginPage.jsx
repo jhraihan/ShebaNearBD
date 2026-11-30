@@ -11,6 +11,7 @@ import { USE_MOCKS } from '@/lib/config';
 import { homePathForRole } from '@/lib/constants';
 import { fieldError } from '@/lib/forms';
 import { isValidBdPhone } from '@/lib/validation';
+import AuthShell from '../components/AuthShell';
 
 function returnPath(from) {
   return from ? `${from.pathname}${from.search ?? ''}` : null;
@@ -38,10 +39,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 py-10">
-      <Card className="space-y-6">
+    <AuthShell>
+      <Card className="glass-strong space-y-6 rounded-[2rem] sm:p-8">
         <div>
-          <h1 className="text-2xl font-bold text-navy-700">{t('login.title')}</h1>
+          <h1 className="text-3xl font-extrabold text-ink-900">{t('login.title')}</h1>
           <p className="mt-1 text-gray-600">{t('login.subtitle')}</p>
         </div>
 
@@ -85,6 +86,6 @@ export default function LoginPage() {
           </Link>
         </p>
       </Card>
-    </div>
+    </AuthShell>
   );
 }

@@ -5,8 +5,16 @@ import { CategoryIcon } from '@/components/domain';
 import { Reveal, Spinner } from '@/components/ui';
 import { useCategories } from '@/hooks/catalog';
 import { localName } from '@/lib/format';
+import { tiltHandlers } from '@/lib/tilt';
 
 const STAGGER_MS = 60;
+const TONES = [
+  'from-brand-200 to-brand-100 text-brand-600',
+  'from-electric-300 to-electric-300/40 text-ink-900',
+  'from-mint-300 to-mint-300/40 text-ink-900',
+  'from-accent-300 to-accent-100 text-accent-600',
+  'from-lilac-300 to-lilac-300/40 text-lilac-500',
+];
 
 export default function CategoryTiles() {
   const { i18n } = useTranslation();
@@ -20,14 +28,17 @@ export default function CategoryTiles() {
         <Reveal as="li" key={category.slug} delay={index * STAGGER_MS}>
           <Link
             to={`/workers?category=${category.slug}`}
-            className="lift group relative flex h-full min-h-36 flex-col justify-between gap-6 overflow-hidden rounded-3xl border border-white/80 bg-white/80 p-5 shadow-soft hover:border-brand-200 hover:shadow-xl hover:shadow-brand-900/10"
+            {...tiltHandlers()}
+            className="glass tilt group relative flex h-full min-h-36 flex-col justify-between gap-6 overflow-hidden rounded-[1.75rem] p-5 hover:shadow-xl hover:shadow-brand-500/20"
           >
             <span
               aria-hidden="true"
               className="absolute -top-12 -right-12 size-32 rounded-full bg-linear-to-br from-brand-300/50 to-accent-300/40 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
             />
-            <span className="relative flex size-12 items-center justify-center rounded-2xl bg-linear-to-br from-brand-50 to-electric-300/30 ring-1 ring-brand-500/15 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
-              <CategoryIcon name={category.icon} className="size-6 text-brand-600" />
+            <span
+              className={`relative flex size-12 items-center justify-center rounded-2xl bg-linear-to-br shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${TONES[index % TONES.length]}`}
+            >
+              <CategoryIcon name={category.icon} className="size-6" />
             </span>
             <span className="relative flex items-end justify-between gap-2">
               <span className="font-display leading-snug font-semibold text-ink-900">

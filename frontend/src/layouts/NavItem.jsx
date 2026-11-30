@@ -10,7 +10,7 @@ const BASE = {
 function stateClass(variant, isActive) {
   if (variant === 'bottom') return isActive ? 'text-brand-700' : 'text-gray-500';
   return isActive
-    ? 'bg-linear-to-r from-brand-500/15 to-electric-400/10 text-brand-800 ring-1 ring-brand-500/20'
+    ? 'bg-linear-to-r from-brand-500/15 to-lilac-400/15 text-brand-700 ring-1 ring-brand-500/20 shadow-sm'
     : 'text-gray-600 hover:bg-ink-900/5 hover:text-ink-900';
 }
 
@@ -33,7 +33,7 @@ export default function NavItem({ to, icon: Icon, label, end = false, variant = 
             <span
               className={cn(
                 'flex h-8 w-14 items-center justify-center rounded-full transition-all duration-300',
-                isActive && 'bg-linear-to-r from-brand-500/20 to-electric-400/15',
+                isActive && 'bg-linear-to-r from-brand-500/20 to-lilac-400/20',
               )}
             >
               <Icon

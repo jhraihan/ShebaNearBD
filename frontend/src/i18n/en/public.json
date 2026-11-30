@@ -232,5 +232,14 @@
       "reason": "Please choose a reason.",
       "description": "Please keep it under 1000 characters."
     }
+  },
+  "auth": {
+    "panelTitle": "Skilled hands you can trust",
+    "panelText": "Electricians, plumbers, AC technicians and more, with verified identity and real customer reviews.",
+    "points": {
+      "verified": "Identity checked by our team",
+      "reviews": "Reviews only from real jobs",
+      "safe": "Your number stays private until you book"
+    }
   }
 }

@@ -15,12 +15,14 @@ export function BookingRow({ booking, showBookAgain = false }) {
   const { t, i18n } = useTranslation('customer');
   const { request } = booking;
   return (
-    <div className="relative flex flex-wrap items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4 hover:border-brand-300">
-      <CategoryIcon name={request.category_detail.icon} className="size-8 text-brand-600" />
+    <div className="glass-strong lift relative flex flex-wrap items-center gap-3 rounded-2xl p-4 hover:border-brand-300 hover:shadow-lg hover:shadow-brand-500/15">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-brand-100 to-lilac-300/50">
+        <CategoryIcon name={request.category_detail.icon} className="size-6 text-brand-600" />
+      </span>
       <div className="min-w-0 flex-1">
         <Link
           to={`/customer/bookings/${booking.id}`}
-          className="font-semibold text-gray-900 after:absolute after:inset-0"
+          className="font-semibold text-ink-900 after:absolute after:inset-0"
         >
           {localName(request.category_detail, i18n.language)}
         </Link>

@@ -1,27 +1,27 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
-import { Card } from '@/components/ui';
+import { Card, CountUp } from '@/components/ui';
 import { cn } from '@/lib/cn';
 
 const TONES = {
-  brand: 'bg-brand-50 text-brand-700',
-  navy: 'bg-navy-50 text-navy-700',
-  amber: 'bg-amber-50 text-amber-700',
-  red: 'bg-red-50 text-red-700',
+  brand: 'bg-linear-to-br from-brand-400 to-lilac-500 text-white shadow-brand-500/30',
+  navy: 'bg-linear-to-br from-mint-300 to-mint-500 text-ink-900 shadow-mint-500/30',
+  amber: 'bg-linear-to-br from-electric-300 to-electric-500 text-ink-900 shadow-electric-500/30',
+  red: 'bg-linear-to-br from-accent-300 to-accent-500 text-white shadow-accent-500/30',
 };
 
 export default function StatCard({ icon: Icon, label, value, hint, to, tone = 'brand' }) {
   const body = (
     <Card
       className={cn(
-        'flex h-full items-start gap-3',
-        to && 'transition-colors hover:border-brand-300',
+        'lift flex h-full items-start gap-3',
+        to && 'hover:shadow-xl hover:shadow-brand-500/20',
       )}
     >
       {Icon && (
         <span
           className={cn(
-            'flex size-11 shrink-0 items-center justify-center rounded-xl',
+            'flex size-12 shrink-0 items-center justify-center rounded-2xl shadow-lg',
             TONES[tone],
           )}
         >
@@ -29,9 +29,11 @@ export default function StatCard({ icon: Icon, label, value, hint, to, tone = 'b
         </span>
       )}
       <div className="min-w-0 flex-1">
-        <p className="text-sm text-gray-600">{label}</p>
-        <p className="text-3xl font-bold text-gray-900">{value}</p>
-        {hint && <p className="text-sm text-gray-500">{hint}</p>}
+        <p className="text-sm text-ink-700/75">{label}</p>
+        <p className="font-display text-3xl font-bold text-ink-900">
+          {typeof value === 'number' ? <CountUp value={value} /> : value}
+        </p>
+        {hint && <p className="text-sm text-ink-700/60">{hint}</p>}
       </div>
       {to && <ArrowRight className="size-5 shrink-0 text-gray-400" aria-hidden="true" />}
     </Card>

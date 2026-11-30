@@ -7,7 +7,14 @@
     "openRequests": "Requests waiting for a worker",
     "seeMatches": "See matching workers",
     "noRequests": "No open requests",
-    "viewAll": "View all bookings"
+    "viewAll": "View all bookings",
+    "subtitle": "Book trusted workers and follow every job from here.",
+    "quick": "Quick actions",
+    "stats": {
+      "active": "Active bookings",
+      "open": "Open requests",
+      "saved": "Saved workers"
+    }
   },
   "request": {
     "title": "Request a service",

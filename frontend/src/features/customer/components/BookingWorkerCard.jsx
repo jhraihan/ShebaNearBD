@@ -11,8 +11,7 @@ export default function BookingWorkerCard({ worker }) {
   const hasVisitCharge = worker.visit_charge !== null && worker.visit_charge !== undefined;
 
   return (
-    <div className="relative mb-4 overflow-hidden rounded-3xl bg-ink-mesh p-5 text-white shadow-xl shadow-ink-900/20">
-      <div aria-hidden="true" className="grid-lines absolute inset-0" />
+    <div className="bg-sunrise relative mb-4 overflow-hidden rounded-3xl p-5 text-white shadow-xl shadow-lilac-500/30">
       <div className="relative flex items-start gap-4">
         <Avatar src={worker.photo} name={worker.display_name} size="lg" />
         <div className="min-w-0 flex-1 space-y-1">

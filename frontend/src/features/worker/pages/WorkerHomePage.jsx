@@ -1,9 +1,9 @@
-import { BellRing, CalendarCheck } from 'lucide-react';
+import { BellRing, BriefcaseBusiness, CalendarCheck, ShieldCheck, Star } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Navigate } from 'react-router';
 import { getErrorMessage } from '@/api/errors';
-import { PushPrompt } from '@/components/domain';
-import { Card, EmptyState, ErrorState, LoadingState, useToast } from '@/components/ui';
+import { DashboardHero, HeroStat, PushPrompt } from '@/components/domain';
+import { Card, CountUp, EmptyState, ErrorState, LoadingState, useToast } from '@/components/ui';
 import { useScreenVoice } from '@/hooks/assistance';
 import { useUpdateMyWorkerProfile, useWorkerDashboard } from '@/hooks/workers';
 import AvailabilityToggle from '../components/AvailabilityToggle';
@@ -37,9 +37,42 @@ export default function WorkerHomePage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold text-navy-700">
-        {t('home.greeting', { name: profile.display_name })}
-      </h1>
+      <DashboardHero
+        figure="worker"
+        title={t('home.greeting', { name: profile.display_name })}
+        stats={
+          <>
+            <HeroStat
+              icon={BellRing}
+              label={t('home.newRequests')}
+              tone="bg-mint-300/80 text-ink-900"
+            >
+              <CountUp value={requests.length} />
+            </HeroStat>
+            <HeroStat icon={ShieldCheck} label={t('trustCard.title')}>
+              {profile.is_new ? '—' : <CountUp value={profile.trust_score} />}
+            </HeroStat>
+            <HeroStat
+              icon={BriefcaseBusiness}
+              label={t('trustCard.verifiedJobs')}
+              tone="bg-electric-300/80 text-ink-900"
+            >
+              <CountUp value={profile.verified_jobs_count} />
+            </HeroStat>
+            <HeroStat
+              icon={Star}
+              label={t('trustCard.rating')}
+              tone="bg-accent-300/80 text-ink-900"
+            >
+              {profile.review_count ? (
+                <CountUp value={profile.avg_rating} options={{ maximumFractionDigits: 1 }} />
+              ) : (
+                '—'
+              )}
+            </HeroStat>
+          </>
+        }
+      />
 
       <PushPrompt size="xl" />
 
@@ -54,7 +87,7 @@ export default function WorkerHomePage() {
       <CompletenessBar completeness={profile.completeness} />
 
       <Card className="space-y-2">
-        <h2 className="text-xl font-semibold text-gray-900">{t('home.newRequests')}</h2>
+        <h2 className="text-2xl font-bold text-ink-900">{t('home.newRequests')}</h2>
         {requests.length === 0 && (
           <EmptyState icon={BellRing} title={t('home.noRequests')} className="py-6" />
         )}
@@ -64,7 +97,7 @@ export default function WorkerHomePage() {
       </Card>
 
       <Card className="space-y-2">
-        <h2 className="text-xl font-semibold text-gray-900">{t('home.todayJobs')}</h2>
+        <h2 className="text-2xl font-bold text-ink-900">{t('home.todayJobs')}</h2>
         {jobs.length === 0 && (
           <EmptyState icon={CalendarCheck} title={t('home.noJobs')} className="py-6" />
         )}
