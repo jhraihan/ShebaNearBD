@@ -100,15 +100,19 @@ def test_history_carries_over_between_messages(customer_api, gemini_on, monkeypa
     assert len(ChatConversation.objects.get().history) == 4
 
 
+NOT_FOUND = {"error": {"status": "NOT_FOUND", "message": "models/gemini-x is not found"}}
+
+
 @pytest.mark.parametrize(
-    ("failure", "code"),
+    "failure",
     [
-        (FakeResponse(429), "assistant_rate_limited"),
-        (FakeResponse(400), "assistant_unavailable"),
-        (requests.ConnectionError(), "assistant_unavailable"),
+        FakeResponse(429),
+        FakeResponse(404, NOT_FOUND),
+        requests.ConnectionError(),
+        model_says(),
     ],
 )
-def test_failures_become_friendly_errors(customer_api, gemini_on, monkeypatch, failure, code):
+def test_failures_fall_back_to_demo_answers(customer_api, gemini_on, monkeypatch, failure):
     def fake_post(url, headers=None, json=None, timeout=None):
         if isinstance(failure, Exception):
             raise failure
@@ -118,8 +122,32 @@ def test_failures_become_friendly_errors(customer_api, gemini_on, monkeypatch, f
 
     lines = ask(customer_api, "hello")
 
-    assert lines == [{"type": "error", "code": code}, {"type": "done"}]
-    assert ChatConversation.objects.get().busy_until is None
+    assert lines[0]["id"] == "fallback"
+    assert "Tell me what needs fixing" in lines[0]["text"]
+    assert lines[-1] == {"type": "done"}
+    conversation = ChatConversation.objects.get()
+    assert conversation.busy_until is None
+    assert conversation.history == []
+
+
+def test_fallback_still_finds_workers(customer_api, gemini_on, monkeypatch, make_worker):
+    rahim = make_worker("01811111111", "Rahim Uddin")
+    monkeypatch.setattr(gemini.requests, "post", lambda *args, **kwargs: FakeResponse(500))
+
+    lines = ask(customer_api, "AC not cooling in Mirpur")
+
+    assert lines[1]["workers"][0]["id"] == rahim.id
+
+
+def test_logs_why_gemini_failed(customer_api, gemini_on, monkeypatch, caplog):
+    monkeypatch.setattr(
+        gemini.requests, "post", lambda *args, **kwargs: FakeResponse(404, NOT_FOUND)
+    )
+
+    ask(customer_api, "hello")
+
+    assert "404: NOT_FOUND models/gemini-x is not found" in caplog.text
+    assert "test-key" not in caplog.text
 
 
 def test_no_argument_tools_have_no_schema():

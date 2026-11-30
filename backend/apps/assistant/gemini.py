@@ -4,6 +4,7 @@ import requests
 from django.conf import settings
 from django.utils import timezone
 
+from . import demo
 from .models import ChatConversation
 from .prompts import SYSTEM_PROMPT
 from .tools import TOOL_DEFINITIONS, run_tool
@@ -17,9 +18,18 @@ CARD_TOOLS = ("search_workers", "get_worker")
 
 
 class GeminiError(Exception):
-    def __init__(self, status):
+    def __init__(self, status, reason=""):
         super().__init__(f"Gemini returned {status}")
         self.status = status
+        self.reason = reason
+
+
+def _error_reason(response):
+    try:
+        error = response.json().get("error", {})
+    except ValueError:
+        return ""
+    return f"{error.get('status', '')} {error.get('message', '')}".strip()[:300]
 
 
 def _declaration(tool):
@@ -44,7 +54,7 @@ def _generate(contents):
         timeout=40,
     )
     if response.status_code != 200:
-        raise GeminiError(response.status_code)
+        raise GeminiError(response.status_code, _error_reason(response))
     return response.json()
 
 
@@ -101,24 +111,27 @@ def stream_turn(user, conversation, text):
     history = list(conversation.history or [])
     cards = []
     changes = {}
+    reply = ""
     try:
         reply = _reply(user, [*history, {"role": "user", "parts": [{"text": question}]}], cards)
+        if not reply:
+            logger.warning("Gemini returned no text")
+    except GeminiError as error:
+        logger.warning("Gemini request failed with status %s: %s", error.status, error.reason)
+    except requests.RequestException as error:
+        logger.warning("Gemini could not be reached: %s", type(error).__name__)
+    finally:
         if reply:
             changes["history"] = _remember(conversation, history, question, reply)
-            yield {"type": "message", "id": "gemini", "text": reply}
-        else:
-            yield {"type": "error", "code": "assistant_unavailable"}
-    except GeminiError as error:
-        logger.warning("Gemini request failed with status %s", error.status)
-        code = "assistant_rate_limited" if error.status == 429 else "assistant_unavailable"
-        yield {"type": "error", "code": code}
-    except requests.RequestException:
-        logger.warning("Gemini could not be reached")
-        yield {"type": "error", "code": "assistant_unavailable"}
-    finally:
         ChatConversation.objects.filter(pk=conversation.pk).update(
             busy_until=None, last_used_at=timezone.now(), **changes
         )
+    if reply:
+        yield {"type": "message", "id": "gemini", "text": reply}
+    else:
+        fallback, fallback_cards = demo.answer(user, text)
+        cards = [*cards, *(i for i in fallback_cards if i not in cards)]
+        yield {"type": "message", "id": "fallback", "text": fallback}
     if cards:
         yield {"type": "workers", "ids": cards[:MAX_CARDS]}
     yield {"type": "done"}
