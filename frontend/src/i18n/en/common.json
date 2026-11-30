@@ -438,6 +438,8 @@
       "assistant_unavailable": "The assistant is busy right now. Please try again in a minute.",
       "assistant_session_limit": "This chat is full. Tap start over to begin a new one.",
       "generic": "Something went wrong. Please try again."
-    }
+    },
+    "demoBadge": "Demo",
+    "demoNote": "Demo mode: quick answers from SkillPass data. Full AI answers come later."
   }
 }
