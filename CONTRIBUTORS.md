@@ -1,6 +1,6 @@
 # Contributors
 
-SkillPass BD is built by a team of five.
+ShebaNearBD is built by a team of five.
 
 |Member|Role|Area|
 |-|-|-|

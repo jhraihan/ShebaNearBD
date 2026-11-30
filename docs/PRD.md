@@ -1,12 +1,12 @@
-# ShebaNear — Product Requirements Document (PRD)
+# ShebaNearBD — Product Requirements Document (PRD)
 
 | Field | Value |
 |---|---|
-| Product | ShebaNear — Digital Professional Identity & Verified Work History Platform |
+| Product | ShebaNearBD — Digital Professional Identity & Verified Work History Platform |
 | Document type | Product Requirements Document |
 | Version | 1.2 (draft) |
 | Date | 2026-10-25 |
-| Source | ShebaNear Project Proposal |
+| Source | ShebaNearBD Project Proposal |
 | Stack | Django · Django REST Framework · React (Vite) · PostgreSQL |
 | Status | Draft — for team review |
 
@@ -47,7 +47,7 @@
 
 ## 1. Overview
 
-ShebaNear gives informal skilled workers in Bangladesh — electricians, plumbers, AC technicians, appliance repair technicians, mechanics, painters, cleaners — a **digital "skill passport"**: a portable professional profile backed by verified identity, structured skills, customer-confirmed work history, structured reviews, and an explainable trust score.
+ShebaNearBD gives informal skilled workers in Bangladesh — electricians, plumbers, AC technicians, appliance repair technicians, mechanics, painters, cleaners — a **digital "skill passport"**: a portable professional profile backed by verified identity, structured skills, customer-confirmed work history, structured reviews, and an explainable trust score.
 
 Customers use the same platform to find, compare, and book workers based on evidence rather than word of mouth.
 
@@ -147,7 +147,7 @@ Customers use the same platform to find, compare, and book workers based on evid
 
 | Term | Definition |
 |---|---|
-| **ShebaNear profile** | The worker's public professional identity page. |
+| **ShebaNearBD profile** | The worker's public professional identity page. |
 | **Service category** | Top-level service type (e.g., AC Repair, Plumbing). |
 | **Skill** | Specific capability under a category (e.g., "AC gas refill", "Split AC installation"). |
 | **Service area** | Location hierarchy: Division → District → Area (thana / neighborhood). |
@@ -175,14 +175,14 @@ Customers use the same platform to find, compare, and book workers based on evid
    name → photo (camera) → categories (picture tiles) → skills (picture tiles) → years of experience (number stepper) → service areas (tap list) → availability.
 3. Worker optionally uploads identity documents and skill evidence by taking photos with the phone camera.
 4. Profile goes live immediately with status "Unverified". Badges appear as admin approves items.
-5. App suggests "Add to Home Screen" so ShebaNear opens from an icon like a normal app.
+5. App suggests "Add to Home Screen" so ShebaNearBD opens from an icon like a normal app.
 
 ### 6.2 Customer Finds and Books a Worker (Primary Flow)
 
 1. Customer submits a service request: category, problem description, area, preferred date/time slot.
    *(P2: describe in free Bengali text; AI suggests category and tags.)*
 2. System shows a ranked list of matched workers with trust score, verified jobs, rating, and distance-in-area.
-3. Customer opens a worker's ShebaNear profile and reviews history and breakdown.
+3. Customer opens a worker's ShebaNearBD profile and reviews history and breakdown.
 4. Customer selects a worker → booking created with status `PENDING`.
 5. Worker receives a notification and accepts or declines.
 6. Worker progresses the job: **On the Way → Start → Mark Complete**.
@@ -379,7 +379,7 @@ All AI features are **assistive and optional**. The core platform works fully wi
 
 - Contractor creates an organization and invites existing workers by phone number.
 - Contractor can view team bookings and performance and reassign a pending booking to a team member.
-- Workers keep their own ShebaNear profile and history even if they leave the organization (portability).
+- Workers keep their own ShebaNearBD profile and history even if they leave the organization (portability).
 
 ### FR-22 Worker Help and Assistance — P0 / P1
 
@@ -391,7 +391,7 @@ Support for workers with limited literacy and little smartphone experience.
 | Plain-language errors | P0 | Every error shown to a worker is short Bengali that says what to do next (e.g. "নম্বরটি ভুল, আবার দিন"). No technical messages or codes. |
 | Read-aloud (🔊) | P1 | A speaker button on each worker screen reads the screen's instruction aloud in Bengali, using the browser's speech synthesis (`bn-BD`) when available, otherwise a short pre-recorded audio clip. |
 | Voice typing | P1 | Microphone button on free-text fields (bio, notes) using browser speech recognition (`bn-BD`) where supported. |
-| Installable app (PWA) | P1 | Web app manifest + service worker so the worker can "Add to Home Screen" and open ShebaNear full-screen from an icon. Offline screen shows "ইন্টারনেট নেই" instead of a browser error. |
+| Installable app (PWA) | P1 | Web app manifest + service worker so the worker can "Add to Home Screen" and open ShebaNearBD full-screen from an icon. Offline screen shows "ইন্টারনেট নেই" instead of a browser error. |
 | Tutorial video | P1 | A 1–2 minute Bengali screen-recording on the Help screen: register, accept a job, complete a job. |
 | Assisted onboarding | P1 | Admin creates a worker account with a temporary PIN (see FR-01). |
 
@@ -467,7 +467,7 @@ Weights come from the proposal and are configurable in settings (`TRUST_WEIGHTS`
 
 - **Bayesian rating:** `bayesian_avg = (C × m + Σratings) / (C + n)` with `C = 5`, `m = 3.5`. Prevents one 5-star review from dominating.
 - **Reliability, cancellation, response factors** use a neutral prior of 0.7 until the worker has 3 accepted bookings.
-- Workers with fewer than **3 completed jobs** show a **"New on ShebaNear"** label next to the score so customers know the data is thin.
+- Workers with fewer than **3 completed jobs** show a **"New on ShebaNearBD"** label next to the score so customers know the data is thin.
 
 ### 9.3 Explainability
 
@@ -520,7 +520,7 @@ Rule-based and deterministic in MVP.
 | Action | Guest | Customer | Worker | Admin |
 |---|:-:|:-:|:-:|:-:|
 | Browse / search worker profiles | ✅ | ✅ | ✅ | ✅ |
-| View public ShebaNear profile | ✅ | ✅ | ✅ | ✅ |
+| View public ShebaNearBD profile | ✅ | ✅ | ✅ | ✅ |
 | Create service request / booking | ❌ | ✅ | ❌ | ❌ |
 | Accept / decline / progress booking | ❌ | ❌ | Own | ❌ |
 | Confirm completion / dispute | ❌ | Own | ❌ | ❌ |
@@ -640,7 +640,7 @@ PostgreSQL. All tables have `id` (BigAutoField), `created_at`, `updated_at` unle
 | Method | Path | Description | Access |
 |---|---|---|---|
 | GET | `/` | Search: `?category=&skill=&area=&min_trust=&verified=&available=&ordering=` | Public |
-| GET | `{id}/` | Public ShebaNear profile | Public |
+| GET | `{id}/` | Public ShebaNearBD profile | Public |
 | GET | `{id}/work-history/` | Verified + self-reported history | Public |
 | GET | `{id}/reviews/` | Reviews (paginated) | Public |
 | GET | `{id}/trust-score/` | Score + breakdown | Public |
@@ -749,7 +749,7 @@ PostgreSQL. All tables have `id` (BigAutoField), `created_at`, `updated_at` unle
 
 ### 14.1 Principles
 
-- **Worker UI is the simplest UI.** Most workers have limited formal education and little smartphone experience (see persona Rahim). A worker should be able to use ShebaNear by looking at pictures and pressing big buttons, with little reading and almost no typing.
+- **Worker UI is the simplest UI.** Most workers have limited formal education and little smartphone experience (see persona Rahim). A worker should be able to use ShebaNearBD by looking at pictures and pressing big buttons, with little reading and almost no typing.
 - **Bengali first.** Default language for workers is Bengali; customers can switch Bengali / English anytime. All UI strings go through `react-i18next`; no hard-coded text.
 - **Mobile first.** Designed at 360 px width first, then scaled up.
 - **Evidence first.** Profiles show verified facts before self-descriptions.
@@ -799,7 +799,7 @@ PostgreSQL. All tables have `id` (BigAutoField), `created_at`, `updated_at` unle
 **Public**
 - Landing page (search bar: category + area)
 - Worker search results
-- Worker ShebaNear profile
+- Worker ShebaNearBD profile
 - Trust score explainer
 - Login (phone + password / PIN) / Register (picture-card role picker)
 

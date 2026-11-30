@@ -9,7 +9,7 @@ function readPayload(event) {
 self.addEventListener('push', (event) => {
   const data = readPayload(event);
   event.waitUntil(
-    self.registration.showNotification(data.title || 'ShebaNear', {
+    self.registration.showNotification(data.title || 'ShebaNearBD', {
       body: data.body || '',
       icon: '/icons/icon-192.png',
       badge: '/icons/icon-192.png',

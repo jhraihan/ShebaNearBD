@@ -1,6 +1,6 @@
 # Admin guide
 
-For ShebaNear staff who verify workers, handle problems and manage accounts. Admin pages are under `/admin` in the web app. The Django admin (`<api>/admin/`) is for raw data only.
+For ShebaNearBD staff who verify workers, handle problems and manage accounts. Admin pages are under `/admin` in the web app. The Django admin (`<api>/admin/`) is for raw data only.
 
 ## Dashboard (`/admin`)
 

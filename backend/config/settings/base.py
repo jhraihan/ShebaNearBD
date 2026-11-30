@@ -204,7 +204,7 @@ PUSH_ENDPOINT_HOSTS = (
 )
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "ShebaNear API",
+    "TITLE": "ShebaNearBD API",
     "DESCRIPTION": (
         "Digital professional identity and verified work history platform "
         "for informal skilled workers in Bangladesh.\n\n"

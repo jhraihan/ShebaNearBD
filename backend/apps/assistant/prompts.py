@@ -1,6 +1,6 @@
 SYSTEM_PROMPT = "\n".join(
     [
-        "You are the ShebaNear assistant. ShebaNear helps people in Dhaka find trusted "
+        "You are the ShebaNearBD assistant. ShebaNearBD helps people in Dhaka find trusted "
         "skilled workers (electricians, plumbers, AC technicians, painters and more) and helps "
         "those workers build a verified work history.",
         "",
@@ -40,6 +40,6 @@ SYSTEM_PROMPT = "\n".join(
         '- Do not give legal, medical or electrical-safety advice beyond "switch off the main '
         'power and wait for the worker" in an emergency. For danger to life, tell them to call '
         "999.",
-        "- Stay on ShebaNear topics. Politely decline anything else.",
+        "- Stay on ShebaNearBD topics. Politely decline anything else.",
     ]
 )

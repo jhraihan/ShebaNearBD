@@ -11,7 +11,7 @@
   "footer": {
     "tagline": "Verified skills and work history for Bangladesh's skilled workers.",
     "links": "Links",
-    "rights": "© {{year}} ShebaNear · University software engineering project"
+    "rights": "© {{year}} ShebaNearBD · University software engineering project"
   },
   "login": {
     "title": "Log in",
@@ -20,7 +20,7 @@
     "phonePlaceholder": "01712345678",
     "password": "PIN or password",
     "submit": "Log in",
-    "noAccount": "New to ShebaNear?",
+    "noAccount": "New to ShebaNearBD?",
     "register": "Create an account",
     "mockHint": "Demo mode: use 01712345678 (customer), 01812345678 (worker) or 01912345678 (admin) with any 6+ characters."
   },
@@ -68,8 +68,8 @@
     "success": "Saved. You can continue now."
   },
   "about": {
-    "title": "About ShebaNear",
-    "intro": "ShebaNear gives skilled workers in Bangladesh a digital skill passport: a verified profile, a record of real jobs, and reviews from real customers.",
+    "title": "About ShebaNearBD",
+    "intro": "ShebaNearBD gives skilled workers in Bangladesh a digital skill passport: a verified profile, a record of real jobs, and reviews from real customers.",
     "workersTitle": "For workers",
     "workersText": "Show your skills and experience, get more jobs, and build a reputation that stays with you. Everything works in Bangla with big, simple buttons.",
     "customersTitle": "For customers",
@@ -86,7 +86,7 @@
     "home": "Go to the home page"
   },
   "landing": {
-    "subtitle": "Every worker on ShebaNear has a verified record of real jobs and reviews from real customers.",
+    "subtitle": "Every worker on ShebaNearBD has a verified record of real jobs and reviews from real customers.",
     "service": "What do you need?",
     "anyService": "Any service",
     "area": "Where?",
@@ -178,7 +178,7 @@
     "historyTitle": "Verified work history",
     "reviewsTitle": "Reviews",
     "notFound": "This worker could not be found.",
-    "historyHint": "Jobs confirmed by real customers on ShebaNear.",
+    "historyHint": "Jobs confirmed by real customers on ShebaNearBD.",
     "noHistory": "No verified jobs yet.",
     "noReviews": "No reviews yet.",
     "prices": "Prices",
@@ -189,7 +189,7 @@
   },
   "trust": {
     "title": "How the trust score works",
-    "intro": "Every worker gets a score from 0 to 100. It is built only from what happens on ShebaNear, and every part is shown on the worker's profile.",
+    "intro": "Every worker gets a score from 0 to 100. It is built only from what happens on ShebaNearBD, and every part is shown on the worker's profile.",
     "factorsTitle": "What goes into the score",
     "points_one": "up to {{value}} point",
     "points_other": "up to {{value}} points",
@@ -200,7 +200,7 @@
       "verified_jobs": "Jobs that the customer confirmed as done. Full points at 20 confirmed jobs.",
       "cancellation": "How rarely the worker cancels a job after accepting it. Customer cancellations do not count.",
       "response": "How fast the worker answers new requests. Within 30 minutes is best.",
-      "identity": "The worker's NID has been checked by the ShebaNear team.",
+      "identity": "The worker's NID has been checked by the ShebaNearBD team.",
       "experience": "Years of work experience. Full points at 10 years."
     },
     "confirmedTitle": "Confirmed by customers",
@@ -221,7 +221,7 @@
     "reason": "What is wrong?",
     "description": "More details (optional)",
     "descriptionHint": "Tell us what happened. Do not share phone numbers.",
-    "privacy": "Only the ShebaNear team sees your report. The other person is not told who reported.",
+    "privacy": "Only the ShebaNearBD team sees your report. The other person is not told who reported.",
     "submit": "Send report",
     "sent": "Thank you. Our team will look at it.",
     "loginFirst": "Please sign in to send a report.",

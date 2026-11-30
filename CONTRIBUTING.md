@@ -1,4 +1,4 @@
-# Contributing to ShebaNear
+# Contributing to ShebaNearBD
 
 ## Who owns what
 

@@ -173,13 +173,14 @@ export default function AssistantChat({ className }) {
     <button
       type="button"
       onClick={() => setOpen(true)}
+      aria-label={t('assistant.open')}
       className={cn(
-        'fixed right-4 z-40 inline-flex items-center gap-2 rounded-full bg-linear-to-br from-brand-600 to-brand-800 py-3 pr-5 pl-4 font-semibold text-white shadow-xl shadow-brand-900/25 transition hover:scale-105 active:scale-95',
+        'shine fixed right-4 z-40 inline-flex items-center gap-2 rounded-full bg-linear-to-br from-brand-400 via-brand-500 to-lilac-500 p-3.5 font-semibold text-white shadow-xl shadow-brand-500/30 transition hover:scale-105 active:scale-95 sm:py-3 sm:pr-5 sm:pl-4',
         className ?? 'bottom-4',
       )}
     >
       <Sparkles className="size-5" aria-hidden="true" />
-      {t('assistant.open')}
+      <span className="hidden sm:inline">{t('assistant.open')}</span>
     </button>
   );
 }

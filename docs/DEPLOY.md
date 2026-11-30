@@ -1,4 +1,4 @@
-# Deploying ShebaNear
+# Deploying ShebaNearBD
 
 This guide puts the whole app online for a demo using [Render](https://render.com) (free plan) and GitHub Actions. You need a Render account linked to the GitHub repository.
 
@@ -106,15 +106,15 @@ Job alerts, booking updates and reminders are also sent as phone notifications t
 
 3. **Check it.** Open the web app on an Android phone in Chrome, log in, and tap **Turn on alerts**. Then trigger a notification (for example, book that user as a worker) and lock the phone. The alert should appear.
 
-Keep the private key only in Render. Anyone who has it can send notifications that look like ShebaNear. If it leaks, generate a new pair and replace both keys; every user then has to tap **Turn on alerts** again. Do not change the keys otherwise, for the same reason.
+Keep the private key only in Render. Anyone who has it can send notifications that look like ShebaNearBD. If it leaks, generate a new pair and replace both keys; every user then has to tap **Turn on alerts** again. Do not change the keys otherwise, for the same reason.
 
-On iPhone, alerts work only after the user adds ShebaNear to the Home Screen (Share → Add to Home Screen) and opens it from there. The app shows this hint.
+On iPhone, alerts work only after the user adds ShebaNearBD to the Home Screen (Share → Add to Home Screen) and opens it from there. The app shows this hint.
 
 The API only sends to known push services (Google, Mozilla, Apple, Microsoft) and removes a phone's subscription when the push service says it has expired. Logging out removes the subscription for that phone.
 
 ## AI assistant
 
-The chat assistant ("Ask ShebaNear") has three modes:
+The chat assistant ("Ask ShebaNearBD") has three modes:
 
 - **Demo mode (free, on by default).** Simple rule-based answers: it spots the service and area in Bangla or English, searches real workers, lists the user's own bookings and explains trust scores. No AI. Set `ASSISTANT_DEMO=false` to hide the assistant completely.
 - **AI mode with Google Gemini (free tier, the default AI).** Real AI answers through the Gemini API. Replaces demo mode once it is set up.
@@ -140,7 +140,7 @@ In AI mode it can find services and workers, explain trust scores and read the s
    python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --worker-class gthread --threads 4 --timeout 120
    ```
 
-4. Save and deploy. Log in as a customer, tap **Ask ShebaNear**, and check that the **Demo** badge is gone.
+4. Save and deploy. Log in as a customer, tap **Ask ShebaNearBD**, and check that the **Demo** badge is gone.
 
 Things to know about the free tier:
 - Google may use free-tier prompts and answers to improve its products. The assistant's tools never send phone numbers, addresses or PINs, and the chat panel asks users not to type them, but do not use the free tier for real customer data at scale.
@@ -188,6 +188,6 @@ After the final pull requests are merged:
 ```bash
 git checkout main
 git pull
-git tag -a v1.0 -m "ShebaNear v1.0"
+git tag -a v1.0 -m "ShebaNearBD v1.0"
 git push origin v1.0
 ```
