@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import api, { AUTH_LOGOUT_EVENT } from '@/api/client';
 import { tokens } from '@/api/tokens';
+import { forgetPushOnThisDevice } from '@/hooks/push';
 import { USE_MOCKS } from '@/lib/config';
 import { mockUsers } from '@/mocks/users';
 import { AuthContext } from './auth-context';
@@ -79,6 +80,7 @@ export default function AuthProvider({ children }) {
 
       signOut() {
         const refresh = tokens.getRefresh();
+        forgetPushOnThisDevice(tokens.getAccess());
         if (!USE_MOCKS && refresh) api.post('/auth/logout/', { refresh }).catch(() => {});
         tokens.clear();
         writeMockRole(null);

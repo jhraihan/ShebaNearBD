@@ -1,7 +1,9 @@
 from django.contrib.auth import get_user_model
+from django.db import transaction
 
 from .messages import render
 from .models import Notification
+from .push import send_push
 
 N = Notification.Type
 
@@ -11,9 +13,11 @@ def notify(recipient, notification_type, data=None):
         return None
     data = data or {}
     title, body = render(notification_type, recipient.preferred_language, data)
-    return Notification.objects.create(
+    notification = Notification.objects.create(
         recipient=recipient, type=notification_type, title=title, body=body, data=data
     )
+    transaction.on_commit(lambda: send_push(notification))
+    return notification
 
 
 def notify_admins(notification_type, data=None):

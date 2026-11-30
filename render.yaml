@@ -40,6 +40,10 @@ services:
         sync: false
       - key: SUPPORT_HOURS
         value: "9:00-21:00"
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
       - key: S3_ENDPOINT_URL
         sync: false
       - key: S3_REGION

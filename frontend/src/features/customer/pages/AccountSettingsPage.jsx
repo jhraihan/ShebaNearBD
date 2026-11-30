@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { z } from 'zod';
 import { getErrorMessage } from '@/api/errors';
+import { PushSettings } from '@/components/domain';
 import { Alert, Button, Card, Input, PageHeader, TileGroup, useToast } from '@/components/ui';
 import { useAuth, useUpdateMe } from '@/hooks/auth';
 import { applyServerErrors, fieldError } from '@/lib/forms';
@@ -108,6 +109,8 @@ export default function AccountSettingsPage() {
           {t(isWorker ? 'account.changePin' : 'account.changePassword')}
         </Button>
       </Card>
+
+      <PushSettings size={isWorker ? 'xl' : 'md'} />
     </div>
   );
 }
