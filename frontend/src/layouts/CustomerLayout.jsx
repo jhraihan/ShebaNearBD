@@ -14,6 +14,7 @@ import { useAuth } from '@/app/auth-context';
 import LanguageSwitcher from '@/components/app/LanguageSwitcher';
 import Logo from '@/components/app/Logo';
 import { LoadingState } from '@/components/ui';
+import AssistantChat from '@/components/domain/AssistantChat';
 import NotificationBell from '@/features/customer/components/NotificationBell';
 import NavItem from './NavItem';
 
@@ -71,6 +72,7 @@ export default function CustomerLayout() {
           <Outlet />
         </Suspense>
       </main>
+      <AssistantChat />
     </div>
   );
 }

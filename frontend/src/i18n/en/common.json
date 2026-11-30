@@ -158,7 +158,10 @@
     "permission_denied": "You do not have permission to do this.",
     "not_authenticated": "Please log in again.",
     "account_inactive": "This account is not active.",
-    "request_closed": "This request is closed, so its photos cannot be changed."
+    "request_closed": "This request is closed, so its photos cannot be changed.",
+    "assistant_off": "The assistant is not available right now.",
+    "assistant_daily_limit": "You have used all your assistant messages for today. Please try again tomorrow.",
+    "assistant_busy": "Please wait for the answer to your last message."
   },
   "worker": {
     "availability": {
@@ -406,5 +409,35 @@
     "blocked": "Blocked in your browser settings. Allow notifications for SkillPass to turn them on.",
     "unsupported": "This browser cannot show alerts. Try Chrome on Android.",
     "notReady": "Alerts are not available yet."
+  },
+  "assistant": {
+    "open": "Ask SkillPass",
+    "title": "SkillPass assistant",
+    "close": "Close assistant",
+    "startOver": "Start a new chat",
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "privacy": "Don't share phone numbers, NID or PINs here.",
+    "remaining_one": "{{count}} message left today",
+    "remaining_other": "{{count}} messages left today",
+    "intro": "Hi! Tell me what needs fixing and where you live. I'll find trusted workers for you.",
+    "introWorker": "Hi! Ask me how to get more jobs, what your trust score means, or about your jobs.",
+    "thinking": "Thinking",
+    "book": "Book",
+    "suggestions": {
+      "customer": [
+        "My AC is not cooling",
+        "I need a plumber in Dhanmondi",
+        "Where is my booking?",
+        "How do I know a worker is safe?"
+      ],
+      "worker": ["How can I get more jobs?", "What is my trust score?", "Do I have a job today?"]
+    },
+    "errors": {
+      "assistant_timeout": "That took too long. Please ask again.",
+      "assistant_unavailable": "The assistant is busy right now. Please try again in a minute.",
+      "assistant_session_limit": "This chat is full. Tap start over to begin a new one.",
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }
