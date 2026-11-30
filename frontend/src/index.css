@@ -52,21 +52,10 @@
   --color-lilac-500: #7b61ff;
 
   --animate-blob: blob 22s ease-in-out infinite;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-float-slow: float 10s ease-in-out infinite;
   --animate-marquee: marquee 40s linear infinite;
   --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-pop-in: pop-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   --animate-ring: ring-fill 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-pulse-soft: pulse-soft 3s ease-in-out infinite;
-  --animate-wave: wave 2.4s ease-in-out infinite;
-  --animate-sway: sway 4s ease-in-out infinite;
-  --animate-blink: blink 5s steps(1) infinite;
-  --animate-spin-slow: spin 24s linear infinite;
-  --animate-mascot-bob: mascot-bob 3.2s ease-in-out infinite;
-  --animate-mascot-nod: mascot-nod 3.2s ease-in-out infinite;
-  --animate-mascot-hat: mascot-hat 3.2s ease-in-out infinite;
-  --animate-mascot-shadow: mascot-shadow 3.2s ease-in-out infinite;
 
   @keyframes blob {
     0%,
@@ -78,16 +67,6 @@
     }
     66% {
       transform: translate3d(-6%, 6%, 0) scale(0.92);
-    }
-  }
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-12px);
     }
   }
 
@@ -108,17 +87,6 @@
     }
   }
 
-  @keyframes pop-in {
-    from {
-      opacity: 0;
-      transform: translateY(40px) scale(0.85);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
   @keyframes ring-fill {
     from {
       stroke-dashoffset: var(--ring-length);
@@ -132,88 +100,6 @@
     }
     50% {
       opacity: 1;
-    }
-  }
-
-  @keyframes wave {
-    0%,
-    55%,
-    100% {
-      transform: rotate(0deg);
-    }
-    10%,
-    30% {
-      transform: rotate(-18deg);
-    }
-    20%,
-    40% {
-      transform: rotate(8deg);
-    }
-  }
-
-  @keyframes sway {
-    0%,
-    100% {
-      transform: rotate(-2deg);
-    }
-    50% {
-      transform: rotate(2deg);
-    }
-  }
-
-  @keyframes blink {
-    0%,
-    94%,
-    100% {
-      transform: scaleY(1);
-    }
-    96% {
-      transform: scaleY(0.1);
-    }
-  }
-
-  @keyframes mascot-bob {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-5px);
-    }
-  }
-
-  @keyframes mascot-nod {
-    0%,
-    100% {
-      transform: rotate(0deg);
-    }
-    25% {
-      transform: rotate(-2deg);
-    }
-    75% {
-      transform: rotate(2deg);
-    }
-  }
-
-  @keyframes mascot-hat {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    55% {
-      transform: translateY(-2.5px);
-    }
-  }
-
-  @keyframes mascot-shadow {
-    0%,
-    100% {
-      transform: scale(1);
-      opacity: 0.16;
-    }
-    50% {
-      transform: scale(0.86);
-      opacity: 0.09;
     }
   }
 
@@ -430,121 +316,6 @@
     transition: transform 0.25s ease-out;
     transform-style: preserve-3d;
   }
-
-  .parallax {
-    transform: translate3d(
-      calc(var(--px, 0) * var(--depth, 10) * 1px),
-      calc(var(--py, 0) * var(--depth, 10) * 1px),
-      0
-    );
-    transition: transform 0.4s ease-out;
-  }
-
-  .svg-part {
-    transform-box: fill-box;
-  }
-
-  .mascot {
-    transition:
-      --look-x 0.35s ease-out,
-      --look-y 0.35s ease-out;
-  }
-
-  .mascot:not([data-tracking]) {
-    animation: mascot-glance 11s ease-in-out infinite;
-    animation-delay: var(--glance-delay, 0s);
-  }
-
-  .mascot-pupil {
-    transform: translate(calc(var(--look-x) * 3px), calc(var(--look-y) * 2.6px));
-  }
-
-  .mascot-brows {
-    transform: translateY(calc(var(--look-y) * 1.8px));
-  }
-
-  .mascot-tilt {
-    transform: rotate(calc(var(--look-x) * 4deg));
-    transform-origin: 100px 124px;
-    transition: transform 0.4s ease-out;
-  }
-
-  .mascot-hop {
-    transform-origin: 100px 246px;
-  }
-
-  .mascot-eyes,
-  .mascot-closed {
-    transition: opacity 0.15s ease;
-  }
-
-  .mascot-closed,
-  .mascot[data-shy] .mascot-eyes {
-    opacity: 0;
-  }
-
-  .mascot[data-shy] .mascot-closed {
-    opacity: 1;
-  }
-
-  .mascot[data-shy] .mascot-tilt {
-    transform: rotate(-6deg);
-  }
-
-  .mascot[data-hop] .mascot-hop {
-    animation: mascot-hop 0.75s cubic-bezier(0.3, 0.7, 0.4, 1);
-  }
-}
-
-@property --look-x {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 0;
-}
-
-@property --look-y {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 0;
-}
-
-@keyframes mascot-glance {
-  0%,
-  20%,
-  72%,
-  100% {
-    --look-x: 0;
-    --look-y: 0;
-  }
-  28%,
-  42% {
-    --look-x: -0.85;
-    --look-y: 0.25;
-  }
-  50%,
-  64% {
-    --look-x: 0.75;
-    --look-y: -0.45;
-  }
-}
-
-@keyframes mascot-hop {
-  0%,
-  100% {
-    transform: none;
-  }
-  18% {
-    transform: scale(1.06, 0.92);
-  }
-  45% {
-    transform: translateY(-16px) scale(0.96, 1.05);
-  }
-  72% {
-    transform: scale(1.05, 0.94);
-  }
-  86% {
-    transform: scale(0.99, 1.01);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -565,8 +336,7 @@
     transform: none;
   }
 
-  .tilt,
-  .parallax {
+  .tilt {
     transform: none;
   }
 }

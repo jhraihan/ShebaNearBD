@@ -52,7 +52,6 @@ export default function CustomerDashboardPage() {
   return (
     <div className="space-y-6">
       <DashboardHero
-        figure="customer"
         title={t('dashboard.greeting', { name: firstName })}
         subtitle={t('dashboard.subtitle')}
         actions={

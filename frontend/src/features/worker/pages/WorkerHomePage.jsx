@@ -38,7 +38,6 @@ export default function WorkerHomePage() {
   return (
     <div className="space-y-4">
       <DashboardHero
-        figure="worker"
         title={t('home.greeting', { name: profile.display_name })}
         stats={
           <>

@@ -1,6 +1,6 @@
 import { BadgeCheck, ShieldCheck, Star } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { WorkerCrew, WorkerFigure } from '@/components/domain';
+import { Mascot, MascotStage } from '@/components/domain';
 
 const POINTS = [
   { key: 'verified', icon: BadgeCheck, tone: 'bg-mint-300/70 text-ink-900' },
@@ -24,7 +24,7 @@ export default function AuthShell({ children }) {
         />
         <h2 className="text-3xl font-extrabold text-ink-900">{t('auth.panelTitle')}</h2>
         <p className="mt-2 max-w-md text-ink-700/80">{t('auth.panelText')}</p>
-        <WorkerCrew className="my-4 max-w-md" />
+        <MascotStage className="my-4 max-w-md" />
         <ul className="space-y-3">
           {POINTS.map(({ key, icon: Icon, tone }) => (
             <li key={key} className="flex items-center gap-3 font-semibold text-ink-800">
@@ -37,13 +37,7 @@ export default function AuthShell({ children }) {
         </ul>
       </aside>
       <div className="mx-auto w-full max-w-md animate-fade-up">
-        <WorkerFigure
-          hat="helmet"
-          shirt="#2b7bf6"
-          tool="wrench"
-          wave
-          className="mx-auto -mb-6 h-36 lg:hidden"
-        />
+        <Mascot className="mx-auto -mb-6 h-36 lg:hidden" />
         {children}
       </div>
     </div>

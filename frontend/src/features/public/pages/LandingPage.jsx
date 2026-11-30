@@ -1,7 +1,7 @@
 import { ArrowRight, CalendarCheck, Search, Star, Wrench } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { WorkerFigure } from '@/components/domain';
+import { Mascot } from '@/components/domain';
 import { Reveal } from '@/components/ui';
 import { formatNumber } from '@/lib/format';
 import CategoryTiles from '../components/CategoryTiles';
@@ -121,16 +121,7 @@ export default function LandingPage() {
                 />
               </Link>
             </div>
-            <WorkerFigure
-              hat="helmet"
-              hatColor="#ffc23d"
-              shirt="#ffffff"
-              pants="#1e2a5e"
-              tool="roller"
-              toolColor="#ffc23d"
-              wave
-              className="mx-auto hidden w-44 shrink-0 drop-shadow-2xl sm:block lg:mx-0 lg:w-52"
-            />
+            <Mascot className="mx-auto hidden w-44 shrink-0 sm:block lg:mx-0 lg:w-52" />
           </div>
         </Reveal>
       </section>

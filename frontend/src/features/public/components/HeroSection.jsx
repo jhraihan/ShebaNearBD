@@ -1,6 +1,6 @@
 import { BadgeCheck, BriefcaseBusiness, ShieldCheck, Star } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { FloatingChip, SpeechBubble, WorkerCrew } from '@/components/domain';
+import { MascotStage, SpeechBubble, StageChip } from '@/components/domain';
 import { formatNumber } from '@/lib/format';
 import HeroSearch from './HeroSearch';
 
@@ -60,29 +60,21 @@ export default function HeroSection() {
           </ul>
         </div>
 
-        <WorkerCrew className="animate-fade-up [animation-delay:200ms]">
-          <SpeechBubble className="top-[17%] left-[36%]">{t('landing.greeting')}</SpeechBubble>
-          <FloatingChip
-            className="bottom-[-6%] left-0 sm:top-[33%] sm:bottom-auto sm:left-[-2%]"
-            depth={30}
-            delay={0}
-          >
+        <MascotStage className="animate-fade-up [animation-delay:200ms]">
+          <SpeechBubble className="top-[6%] left-0">{t('landing.greeting')}</SpeechBubble>
+          <StageChip className="bottom-[-6%] left-0 sm:top-[40%] sm:bottom-auto sm:left-[-2%]">
             <BadgeCheck className="size-5 text-mint-500" aria-hidden="true" />
             {t('landing.passport.idVerified')}
-          </FloatingChip>
-          <FloatingChip className="top-[2%] right-[14%]" depth={36} delay={-2500}>
+          </StageChip>
+          <StageChip className="top-[4%] right-[2%]">
             <Star className="size-5 fill-electric-400 text-electric-400" aria-hidden="true" />
             {number(4.8, { maximumFractionDigits: 1 })} {t('landing.passport.rating')}
-          </FloatingChip>
-          <FloatingChip
-            className="right-0 bottom-[-6%] sm:top-[27%] sm:right-[-3%] sm:bottom-auto"
-            depth={24}
-            delay={-4200}
-          >
+          </StageChip>
+          <StageChip className="right-0 bottom-[-6%] sm:right-[-3%] sm:bottom-[20%]">
             <ShieldCheck className="size-5 text-brand-500" aria-hidden="true" />
             {t('landing.passport.trust')} {number(92)}
-          </FloatingChip>
-        </WorkerCrew>
+          </StageChip>
+        </MascotStage>
       </div>
     </section>
   );
