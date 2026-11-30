@@ -51,7 +51,7 @@ async function postMessage(text, signal) {
   return response.body;
 }
 
-async function* readLines(body) {
+export async function* readLines(body) {
   const reader = body.getReader();
   const decoder = new TextDecoder();
   let buffer = '';

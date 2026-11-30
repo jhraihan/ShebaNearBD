@@ -56,7 +56,14 @@ function ChatPanel({ role, onClose }) {
     >
       <header className="flex items-center gap-2 bg-linear-to-r from-brand-700 to-brand-600 px-4 py-3 text-white">
         <Sparkles className="size-5" aria-hidden="true" />
-        <h2 className="flex-1 font-bold">{t('assistant.title')}</h2>
+        <h2 className="flex-1 font-bold">
+          {t('assistant.title')}
+          {status?.mode === 'demo' && (
+            <span className="ml-2 rounded-full bg-white/20 px-2 py-0.5 text-xs font-semibold">
+              {t('assistant.demoBadge')}
+            </span>
+          )}
+        </h2>
         {chat.messages.length > 0 && (
           <button
             type="button"
@@ -89,6 +96,9 @@ function ChatPanel({ role, onClose }) {
             <p className="text-gray-700">
               {t(isWorker ? 'assistant.introWorker' : 'assistant.intro')}
             </p>
+            {status?.mode === 'demo' && (
+              <p className="text-sm text-gray-500">{t('assistant.demoNote')}</p>
+            )}
             <Suggestions role={role} onPick={submit} />
           </li>
         )}

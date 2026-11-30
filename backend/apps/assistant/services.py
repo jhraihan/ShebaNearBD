@@ -59,6 +59,18 @@ def assistant_enabled():
     )
 
 
+def assistant_mode():
+    if assistant_enabled():
+        return "ai"
+    return "demo" if settings.ASSISTANT_DEMO else "off"
+
+
+def start_demo_turn(user):
+    if assistant_mode() != "demo":
+        raise AssistantOff()
+    _count_message(user)
+
+
 def used_today(user):
     usage = AssistantUsage.objects.filter(user=user, day=timezone.localdate()).first()
     return usage.messages if usage else 0

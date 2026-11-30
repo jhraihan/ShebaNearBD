@@ -13,7 +13,7 @@ from apps.workers.models import WorkerProfile
 from apps.workers.serializers import WorkerCardSerializer
 from apps.workers.views import with_relations
 
-from . import services
+from . import demo, services
 
 
 class MessageSerializer(serializers.Serializer):
@@ -24,6 +24,7 @@ StatusResponse = inline_serializer(
     "AssistantStatus",
     {
         "enabled": serializers.BooleanField(),
+        "mode": serializers.ChoiceField(choices=["ai", "demo", "off"]),
         "remaining_today": serializers.IntegerField(),
         "daily_limit": serializers.IntegerField(),
     },
@@ -37,7 +38,8 @@ class AssistantStatusView(APIView):
     def get(self, request):
         return Response(
             {
-                "enabled": services.assistant_enabled(),
+                "enabled": services.assistant_mode() != "off",
+                "mode": services.assistant_mode(),
                 "remaining_today": services.remaining_today(request.user),
                 "daily_limit": settings.ASSISTANT_DAILY_LIMIT,
             }
@@ -67,8 +69,13 @@ class AssistantMessageView(APIView):
     def post(self, request):
         serializer = MessageSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        conversation = services.start_turn(request.user)
-        events = services.stream_turn(request.user, conversation, serializer.validated_data["text"])
+        text = serializer.validated_data["text"]
+        if services.assistant_mode() == "demo":
+            services.start_demo_turn(request.user)
+            events = demo.stream_reply(request.user, text)
+        else:
+            conversation = services.start_turn(request.user)
+            events = services.stream_turn(request.user, conversation, text)
         response = StreamingHttpResponse(
             _lines(request, events), content_type="application/x-ndjson; charset=utf-8"
         )

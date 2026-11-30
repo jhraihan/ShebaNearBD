@@ -8,6 +8,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 export function mockAssistantStatus() {
   return mockRequest({
     enabled: true,
+    mode: 'demo',
     remaining_today: DAILY_LIMIT - used,
     daily_limit: DAILY_LIMIT,
   });

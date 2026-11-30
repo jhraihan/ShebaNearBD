@@ -97,10 +97,12 @@ def simple_turn(reply="Hello"):
     ]
 
 
-def test_assistant_is_off_until_configured(customer_api):
+def test_assistant_can_be_switched_off(customer_api, settings):
+    settings.ASSISTANT_DEMO = False
     status = customer_api.get("/api/v1/assistant/status/").json()
 
     assert status["enabled"] is False
+    assert status["mode"] == "off"
     assert ask(customer_api)[0].status_code == 503
 
 

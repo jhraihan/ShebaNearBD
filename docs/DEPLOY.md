@@ -114,7 +114,10 @@ The API only sends to known push services (Google, Mozilla, Apple, Microsoft) an
 
 ## AI assistant
 
-The chat assistant ("Ask SkillPass") uses Claude through Anthropic's Managed Agents API. It is **off** until every setting below is in place, so the app works the same without it.
+The chat assistant ("Ask SkillPass") has two modes:
+
+- **Demo mode (free, on by default).** Simple rule-based answers: it spots the service and area in Bangla or English, searches real workers, lists the user's own bookings and explains trust scores. No AI and no cost. Set `ASSISTANT_DEMO=false` to hide the assistant completely.
+- **AI mode (paid).** Claude through Anthropic's Managed Agents API. It switches on automatically, replacing demo mode, once every setting below is in place.
 
 What it can do: find services and workers, explain trust scores, and read the signed-in user's own bookings. It cannot book, cancel or change anything, and its tools never return phone numbers, addresses or PINs.
 
