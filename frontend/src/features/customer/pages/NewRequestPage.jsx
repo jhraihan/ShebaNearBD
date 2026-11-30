@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowRight, Send } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router';
@@ -17,6 +17,7 @@ import {
   Select,
   Textarea,
   TileGroup,
+  useToast,
 } from '@/components/ui';
 import { useCreateServiceRequest } from '@/hooks/bookings';
 import { useAreas, useCategories, useSkills } from '@/hooks/catalog';
@@ -24,6 +25,7 @@ import { useWorker } from '@/hooks/workers';
 import { todayIso } from '@/lib/format';
 import { applyServerErrors, fieldError, formLevelError } from '@/lib/forms';
 import BookingWorkerCard from '../components/BookingWorkerCard';
+import ProblemPhotosField from '../components/ProblemPhotosField';
 import ScheduleFields from '../components/ScheduleFields';
 import ServicePicker from '../components/ServicePicker';
 import WorkerUnavailable from '../components/WorkerUnavailable';
@@ -57,6 +59,8 @@ export default function NewRequestPage() {
   const { data: allCategories = [] } = useCategories();
   const { data: allAreas = [] } = useAreas();
   const createRequest = useCreateServiceRequest();
+  const toast = useToast();
+  const [photos, setPhotos] = useState([]);
 
   const {
     register,
@@ -107,7 +111,11 @@ export default function NewRequestPage() {
         ...values,
         area: Number(values.area),
         ...(workerId ? { worker: Number(workerId) } : {}),
+        photos,
       });
+      if (request.failedPhotos > 0) {
+        toast.error(t('request.photosFailed', { count: request.failedPhotos }));
+      }
       navigate(
         request.active_booking
           ? `/customer/bookings/${request.active_booking}`
@@ -160,6 +168,7 @@ export default function NewRequestPage() {
             error={fieldError(errors, 'description', t)}
             {...register('description')}
           />
+          <ProblemPhotosField value={photos} onChange={setPhotos} />
           <ScheduleFields control={control} register={register} errors={errors} areas={areas} />
           <Button
             type="submit"

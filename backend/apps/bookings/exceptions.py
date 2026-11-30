@@ -24,3 +24,9 @@ class RequestNotOpen(APIException):
     status_code = status.HTTP_409_CONFLICT
     default_detail = "This request already has an active booking or is closed."
     default_code = "request_not_open"
+
+
+class RequestClosed(APIException):
+    status_code = status.HTTP_409_CONFLICT
+    default_detail = "This request is closed."
+    default_code = "request_closed"

@@ -5,7 +5,7 @@ from apps.catalog.models import Area, ServiceCategory, Skill
 from apps.workers.models import WorkerProfile
 
 from . import services
-from .models import Booking, BookingStatusHistory, ServiceRequest
+from .models import Booking, BookingStatusHistory, RequestPhoto, ServiceRequest
 
 
 class CategoryBriefSerializer(serializers.ModelSerializer):
@@ -26,11 +26,22 @@ class AreaBriefSerializer(serializers.ModelSerializer):
         fields = ["id", "slug", "name_en", "name_bn"]
 
 
+class RequestPhotoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = RequestPhoto
+        fields = ["id", "created_at"]
+
+
+class RequestPhotoUploadSerializer(serializers.Serializer):
+    photo = serializers.FileField()
+
+
 class ServiceRequestSerializer(serializers.ModelSerializer):
     category_detail = CategoryBriefSerializer(source="category", read_only=True)
     skills_detail = SkillBriefSerializer(source="skills", many=True, read_only=True)
     area_detail = AreaBriefSerializer(source="area", read_only=True)
     active_booking = serializers.SerializerMethodField()
+    photos = RequestPhotoSerializer(many=True, read_only=True)
     worker = serializers.PrimaryKeyRelatedField(
         queryset=WorkerProfile.objects.select_related("user"),
         write_only=True,
@@ -52,6 +63,7 @@ class ServiceRequestSerializer(serializers.ModelSerializer):
             "address_detail",
             "preferred_date",
             "preferred_slot",
+            "photos",
             "status",
             "active_booking",
             "worker",

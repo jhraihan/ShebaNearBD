@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { CategoryIcon } from '@/components/domain';
 import { Badge, Card } from '@/components/ui';
 import { formatDate, localName } from '@/lib/format';
+import RequestPhotosSection from './RequestPhotosSection';
 
 function Row({ label, children }) {
   if (!children) return null;
@@ -42,6 +43,7 @@ export default function RequestSummaryCard({ request, showStatus = false }) {
         <Row label={t('summary.area')}>{name(request.area_detail)}</Row>
         <Row label={t('summary.address')}>{request.address_detail}</Row>
       </dl>
+      <RequestPhotosSection request={request} />
     </Card>
   );
 }

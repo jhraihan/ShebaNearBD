@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 import { getErrorMessage } from '@/api/errors';
-import { CategoryIcon } from '@/components/domain';
+import { CategoryIcon, RequestPhotos } from '@/components/domain';
 import {
   Alert,
   Button,
@@ -87,6 +87,12 @@ export default function JobRequestPage() {
           {t(`common:booking.slots.${request.preferred_slot}`)}
         </Fact>
         <Fact label={t('request.customer')}>{booking.customer.name}</Fact>
+        {request.photos?.length > 0 && (
+          <div>
+            <p className="text-base text-gray-500">{t('request.photos')}</p>
+            <RequestPhotos photos={request.photos} className="mt-2" />
+          </div>
+        )}
       </Card>
 
       <p className="flex items-center gap-2 text-gray-600">

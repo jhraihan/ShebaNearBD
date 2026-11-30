@@ -1,11 +1,15 @@
 from django.db.models import Q
+from django.http import FileResponse
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
 from rest_framework import mixins, serializers, status, viewsets
 from rest_framework.decorators import action
+from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from apps.workers.models import WorkerProfile
 from apps.workers.serializers import WorkerCardSerializer
@@ -19,6 +23,8 @@ from .serializers import (
     BookingCreateSerializer,
     BookingDetailSerializer,
     BookingSerializer,
+    RequestPhotoSerializer,
+    RequestPhotoUploadSerializer,
     ServiceRequestSerializer,
 )
 
@@ -33,14 +39,14 @@ class ServiceRequestViewSet(
     queryset = ServiceRequest.objects.none()
     serializer_class = ServiceRequestSerializer
     permission_classes = [IsCustomer]
-    http_method_names = ["get", "post", "patch"]
+    http_method_names = ["get", "post", "patch", "delete"]
     filter_backends = []
 
     def get_queryset(self):
         return (
             ServiceRequest.objects.filter(customer=self.request.user)
             .select_related("category", "area")
-            .prefetch_related("skills", "bookings")
+            .prefetch_related("skills", "bookings", "photos")
         )
 
     def perform_create(self, serializer):
@@ -62,6 +68,25 @@ class ServiceRequestViewSet(
     def cancel(self, request, pk=None):
         service_request = services.cancel_service_request(self.get_object(), request.user)
         return Response(self.get_serializer(service_request).data)
+
+    @extend_schema(request=RequestPhotoUploadSerializer, responses={201: RequestPhotoSerializer})
+    @action(
+        detail=True,
+        methods=["post"],
+        url_path="photos",
+        parser_classes=[MultiPartParser, FormParser],
+    )
+    def add_photo(self, request, pk=None):
+        serializer = RequestPhotoUploadSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        photo = services.add_request_photo(self.get_object(), serializer.validated_data["photo"])
+        return Response(RequestPhotoSerializer(photo).data, status=status.HTTP_201_CREATED)
+
+    @extend_schema(request=None, responses={204: None})
+    @action(detail=True, methods=["delete"], url_path=r"photos/(?P<photo_id>\d+)")
+    def remove_photo(self, request, pk=None, photo_id=None):
+        services.remove_request_photo(self.get_object(), photo_id)
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
     @extend_schema(responses=WorkerCardSerializer(many=True))
     @action(detail=True, methods=["get"])
@@ -107,7 +132,7 @@ class BookingViewSet(
             "review",
             "service_request__category",
             "service_request__area",
-        ).prefetch_related("service_request__skills", "history")
+        ).prefetch_related("service_request__skills", "service_request__photos", "history")
         if not is_admin(user):
             queryset = queryset.filter(Q(customer=user) | Q(worker__user=user))
         return self._scoped(queryset)
@@ -203,3 +228,15 @@ class BookingViewSet(
     @action(detail=True, methods=["post"])
     def dispute(self, request, pk=None):
         return self._run(request, "dispute")
+
+
+class RequestPhotoView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    @extend_schema(responses={(200, "image/jpeg"): OpenApiTypes.BINARY})
+    def get(self, request, pk):
+        photo = get_object_or_404(services.visible_photos(request.user), pk=pk)
+        response = FileResponse(photo.file.open("rb"), content_type="image/jpeg")
+        response["Cache-Control"] = "private, max-age=86400"
+        response["X-Content-Type-Options"] = "nosniff"
+        return response

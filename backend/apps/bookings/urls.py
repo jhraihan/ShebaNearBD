@@ -1,3 +1,4 @@
+from django.urls import path
 from rest_framework.routers import SimpleRouter
 
 from . import views
@@ -8,4 +9,7 @@ router = SimpleRouter()
 router.register("service-requests", views.ServiceRequestViewSet, basename="service-request")
 router.register("bookings", views.BookingViewSet, basename="booking")
 
-urlpatterns = router.urls
+urlpatterns = [
+    path("request-photos/<int:pk>/", views.RequestPhotoView.as_view(), name="request-photo"),
+    *router.urls,
+]

@@ -31,6 +31,7 @@ export default function FileUpload({
   multiple = false,
   camera = false,
   maxSizeMB = 5,
+  disabled = false,
   className,
 }) {
   const { t } = useTranslation();
@@ -67,6 +68,7 @@ export default function FileUpload({
             variant="outline"
             size="lg"
             icon={Camera}
+            disabled={disabled}
             onClick={() => cameraRef.current?.click()}
           >
             {t('upload.takePhoto')}
@@ -76,6 +78,7 @@ export default function FileUpload({
           variant="outline"
           size="lg"
           icon={Upload}
+          disabled={disabled}
           onClick={() => pickerRef.current?.click()}
         >
           {t('upload.choose')}

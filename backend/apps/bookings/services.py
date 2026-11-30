@@ -6,11 +6,18 @@ from rest_framework import serializers
 
 from apps.workers.models import WorkerProfile
 from apps.workers.services import is_setup_complete
+from common.images import to_jpeg
 from common.permissions import is_admin
 
 from . import events
-from .exceptions import ActionNotAllowed, InvalidTransition, RequestNotOpen, WorkerBusy
-from .models import Booking, BookingStatusHistory, ServiceRequest
+from .exceptions import (
+    ActionNotAllowed,
+    InvalidTransition,
+    RequestClosed,
+    RequestNotOpen,
+    WorkerBusy,
+)
+from .models import Booking, BookingStatusHistory, RequestPhoto, ServiceRequest
 
 S = Booking.Status
 CUSTOMER, WORKER, ADMIN, SYSTEM = "CUSTOMER", "WORKER", "ADMIN", "SYSTEM"
@@ -275,3 +282,44 @@ def process_timeouts(now=None):
                 continue
             counts[key] += 1
     return counts
+
+
+PHOTO_MAX_SIZE = 1600
+EDITABLE_REQUEST = (ServiceRequest.Status.OPEN, ServiceRequest.Status.BOOKED)
+
+
+@transaction.atomic
+def add_request_photo(request, upload):
+    request = ServiceRequest.objects.select_for_update().get(pk=request.pk)
+    if request.status not in EDITABLE_REQUEST:
+        raise RequestClosed()
+    if request.photos.count() >= settings.REQUEST_MAX_PHOTOS:
+        raise serializers.ValidationError(
+            {"photo": [f"Add at most {settings.REQUEST_MAX_PHOTOS} photos."]}
+        )
+    if upload.size > settings.REQUEST_PHOTO_MAX_MB * 1024 * 1024:
+        raise serializers.ValidationError(
+            {"photo": [f"Each photo must be {settings.REQUEST_PHOTO_MAX_MB} MB or smaller."]}
+        )
+    photo = RequestPhoto(service_request=request)
+    photo.file.save("photo.jpg", to_jpeg(upload, max_size=PHOTO_MAX_SIZE, field="photo"))
+    return photo
+
+
+def remove_request_photo(request, photo_id):
+    if request.status not in EDITABLE_REQUEST:
+        raise RequestClosed()
+    photo = request.photos.filter(pk=photo_id).first()
+    if photo is None:
+        return
+    photo.file.delete(save=False)
+    photo.delete()
+
+
+def visible_photos(user):
+    photos = RequestPhoto.objects.select_related("service_request")
+    if is_admin(user):
+        return photos
+    return photos.filter(
+        Q(service_request__customer=user) | Q(service_request__bookings__worker__user=user)
+    ).distinct()

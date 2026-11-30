@@ -1,11 +1,8 @@
-from io import BytesIO
-
-from django.core.files.base import ContentFile
 from django.db import transaction
-from PIL import Image, ImageOps
 from rest_framework import serializers
 
 from apps.catalog.models import Area, Skill
+from common.images import to_jpeg
 
 from .models import FavouriteWorker, WorkerProfile, WorkerServiceArea, WorkerSkill
 
@@ -84,22 +81,10 @@ def set_service_areas(profile, area_ids):
     WorkerServiceArea.objects.bulk_create(WorkerServiceArea(worker=profile, area=a) for a in areas)
 
 
-def _shrink(upload):
-    try:
-        image = ImageOps.exif_transpose(Image.open(upload))
-    except Exception as error:
-        raise serializers.ValidationError({"photo": ["Upload a valid image."]}) from error
-    image = image.convert("RGB")
-    image.thumbnail((PHOTO_MAX_SIZE, PHOTO_MAX_SIZE))
-    buffer = BytesIO()
-    image.save(buffer, format="JPEG", quality=85, optimize=True)
-    return ContentFile(buffer.getvalue())
-
-
 def set_photo(profile, upload):
     if upload.size > PHOTO_MAX_BYTES:
         raise serializers.ValidationError({"photo": ["The photo must be 5 MB or smaller."]})
-    content = _shrink(upload)
+    content = to_jpeg(upload, max_size=PHOTO_MAX_SIZE, field="photo")
     if profile.photo:
         profile.photo.delete(save=False)
     profile.photo.save(f"worker-{profile.pk}.jpg", content, save=True)
