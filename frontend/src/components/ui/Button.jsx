@@ -3,14 +3,14 @@ import { cn } from '@/lib/cn';
 
 const VARIANTS = {
   primary:
-    'bg-linear-to-br from-brand-500 via-brand-600 to-brand-700 text-white shadow-lg shadow-brand-600/25 hover:shadow-xl hover:shadow-brand-500/35 hover:brightness-110',
+    'shine bg-linear-to-br from-brand-400 via-brand-500 to-lilac-500 text-white shadow-lg shadow-brand-500/30 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-500/40',
   secondary:
-    'bg-linear-to-br from-ink-700 to-ink-900 text-white shadow-lg shadow-ink-900/25 hover:shadow-xl hover:brightness-125',
+    'shine bg-linear-to-br from-electric-300 to-electric-500 text-ink-900 shadow-lg shadow-electric-500/30 hover:-translate-y-0.5 hover:shadow-xl',
   outline:
-    'border border-gray-200 bg-white/85 text-gray-800 shadow-sm hover:border-brand-300 hover:bg-white hover:text-brand-800',
+    'glass-strong text-ink-800 shadow-sm hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700',
   danger:
     'bg-linear-to-br from-red-500 to-red-700 text-white shadow-lg shadow-red-600/25 hover:brightness-110',
-  ghost: 'text-gray-700 hover:bg-ink-900/5',
+  ghost: 'text-ink-700 hover:bg-white/70',
 };
 
 const SIZES = {

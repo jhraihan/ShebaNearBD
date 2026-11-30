@@ -10,7 +10,8 @@ import {
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getErrorMessage } from '@/api/errors';
-import { ErrorState, LoadingState, PageHeader } from '@/components/ui';
+import { DashboardHero } from '@/components/domain';
+import { ErrorState, LoadingState } from '@/components/ui';
 import { useAdminStats } from '@/hooks/adminStats';
 import { cn } from '@/lib/cn';
 import { STATS_PERIODS } from '@/lib/constants';
@@ -34,15 +35,15 @@ export default function AdminDashboardPage() {
   const { users, workers, bookings, queues, reviews, top_categories: topCategories } = data;
   return (
     <div className="space-y-6">
-      <PageHeader
+      <DashboardHero
+        figure="admin"
         title={t('dashboard.title')}
-        description={t('dashboard.description')}
-        className="mb-0"
+        subtitle={t('dashboard.description')}
         actions={
           <div
             role="tablist"
             aria-label={t('dashboard.period')}
-            className="flex gap-1 rounded-xl bg-white p-1"
+            className="glass-strong flex gap-1 rounded-2xl p-1"
           >
             {STATS_PERIODS.map((value) => (
               <button
@@ -52,8 +53,10 @@ export default function AdminDashboardPage() {
                 aria-selected={days === value}
                 onClick={() => setDays(value)}
                 className={cn(
-                  'min-h-10 rounded-lg px-3 text-sm font-medium',
-                  days === value ? 'bg-brand-600 text-white' : 'text-gray-700 hover:bg-gray-100',
+                  'min-h-10 rounded-xl px-4 text-sm font-semibold transition-all',
+                  days === value
+                    ? 'bg-linear-to-br from-brand-400 to-lilac-500 text-white shadow-md shadow-brand-500/30'
+                    : 'text-ink-700 hover:bg-white/80',
                 )}
               >
                 {t('dashboard.days', { value: number(value) })}
@@ -68,21 +71,21 @@ export default function AdminDashboardPage() {
           icon={FileCheck2}
           tone="amber"
           label={t('dashboard.queues.verifications')}
-          value={number(queues.pending_verifications)}
+          value={queues.pending_verifications}
           to="/admin/verifications"
         />
         <StatCard
           icon={Scale}
           tone="red"
           label={t('dashboard.queues.disputes')}
-          value={number(queues.open_disputes)}
+          value={queues.open_disputes}
           to="/admin/reports"
         />
         <StatCard
           icon={Flag}
           tone="red"
           label={t('dashboard.queues.reports')}
-          value={number(queues.open_reports)}
+          value={queues.open_reports}
           to="/admin/reports"
         />
       </section>
@@ -91,7 +94,7 @@ export default function AdminDashboardPage() {
         <StatCard
           icon={Users}
           label={t('dashboard.users')}
-          value={number(users.by_role.CUSTOMER + users.by_role.WORKER)}
+          value={users.by_role.CUSTOMER + users.by_role.WORKER}
           hint={t('dashboard.usersHint', {
             customers: number(users.by_role.CUSTOMER),
             workers: number(users.by_role.WORKER),
@@ -103,7 +106,7 @@ export default function AdminDashboardPage() {
         <StatCard
           icon={UserRoundCheck}
           label={t('dashboard.activeWorkers')}
-          value={number(workers.active)}
+          value={workers.active}
           hint={t('dashboard.workersHint', {
             available: number(workers.available_now),
             verified: number(workers.identity_verified),
@@ -112,7 +115,7 @@ export default function AdminDashboardPage() {
         <StatCard
           icon={BriefcaseBusiness}
           label={t('dashboard.bookings')}
-          value={number(bookings.total)}
+          value={bookings.total}
           hint={t('dashboard.verifiedJobs', { value: number(bookings.verified_jobs) })}
           tone="navy"
         />

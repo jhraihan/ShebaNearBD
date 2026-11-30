@@ -1,6 +1,7 @@
 import { ArrowRight, CalendarCheck, Search, Star, Wrench } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { WorkerFigure } from '@/components/domain';
 import { Reveal } from '@/components/ui';
 import { formatNumber } from '@/lib/format';
 import CategoryTiles from '../components/CategoryTiles';
@@ -72,13 +73,13 @@ export default function LandingPage() {
           />
           {STEPS.map(({ key, icon: Icon }, index) => (
             <Reveal as="li" key={key} delay={index * STEP_STAGGER_MS} className="relative">
-              <div className="lift h-full space-y-4 rounded-3xl border border-white/80 bg-white/80 p-6 shadow-soft hover:shadow-xl hover:shadow-brand-900/10">
+              <div className="glass lift h-full space-y-4 rounded-[1.75rem] p-6 hover:shadow-xl hover:shadow-brand-500/20">
                 <div className="flex items-center justify-between">
                   <span className="text-gradient-dark font-display text-5xl font-extrabold">
                     {stepNumber(index, i18n.language)}
                   </span>
-                  <span className="neu flex size-12 items-center justify-center rounded-2xl bg-white">
-                    <Icon className="size-6 text-brand-600" aria-hidden="true" />
+                  <span className="flex size-12 items-center justify-center rounded-2xl bg-linear-to-br from-electric-300 to-accent-300 shadow-lg shadow-accent-300/40">
+                    <Icon className="size-6 text-ink-900" aria-hidden="true" />
                   </span>
                 </div>
                 <h3 className="text-xl font-bold text-ink-900">
@@ -92,31 +93,44 @@ export default function LandingPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-20 sm:pb-28">
-        <Reveal className="bg-ink-mesh relative isolate overflow-hidden rounded-[2rem] p-8 text-white shadow-2xl shadow-ink-900/30 sm:p-12">
-          <div aria-hidden="true" className="grid-lines absolute inset-0 -z-10" />
+        <Reveal className="bg-sunrise relative isolate overflow-hidden rounded-[2rem] p-8 text-white shadow-2xl shadow-lilac-500/30 sm:p-12">
           <div
             aria-hidden="true"
-            className="absolute -top-20 -right-20 -z-10 size-72 animate-blob rounded-full bg-accent-600/40 blur-3xl"
+            className="absolute -top-24 -right-16 -z-10 size-80 animate-blob rounded-full bg-electric-300/50 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-24 left-1/4 -z-10 size-72 animate-blob rounded-full bg-brand-300/50 blur-3xl [animation-delay:-9s]"
           />
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl space-y-3">
-              <p className="text-sm font-bold text-brand-300">{t('landing.workerCta.eyebrow')}</p>
-              <h2 className="text-3xl leading-tight font-bold sm:text-4xl">
-                {t('landing.workerCta.title')}
-              </h2>
-              <p className="text-lg text-white/75">{t('landing.workerCta.text')}</p>
+              <p className="text-sm font-bold text-electric-300">
+                {t('landing.workerCta.eyebrow')}
+              </p>
+              <h2 className="text-3xl font-bold sm:text-4xl">{t('landing.workerCta.title')}</h2>
+              <p className="text-lg text-white/85">{t('landing.workerCta.text')}</p>
+              <Link
+                to="/register"
+                className="shine group mt-3 inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-white px-7 text-lg font-bold text-ink-900 shadow-xl shadow-ink-900/20 transition-all hover:-translate-y-0.5 active:scale-[0.97]"
+              >
+                <Wrench className="size-5 text-brand-500" aria-hidden="true" />
+                {t('landing.workerCta.button')}
+                <ArrowRight
+                  className="size-5 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
             </div>
-            <Link
-              to="/register"
-              className="group inline-flex min-h-14 shrink-0 items-center justify-center gap-3 rounded-2xl bg-white px-7 text-lg font-bold text-ink-900 shadow-xl shadow-black/20 transition-all hover:bg-brand-50 active:scale-[0.97]"
-            >
-              <Wrench className="size-5 text-brand-600" aria-hidden="true" />
-              {t('landing.workerCta.button')}
-              <ArrowRight
-                className="size-5 transition-transform group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </Link>
+            <WorkerFigure
+              hat="helmet"
+              hatColor="#ffc23d"
+              shirt="#ffffff"
+              pants="#1e2a5e"
+              tool="roller"
+              toolColor="#ffc23d"
+              wave
+              className="mx-auto hidden w-44 shrink-0 drop-shadow-2xl sm:block lg:mx-0 lg:w-52"
+            />
           </div>
         </Reveal>
       </section>
