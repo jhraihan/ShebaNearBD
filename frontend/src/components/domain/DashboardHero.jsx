@@ -54,8 +54,8 @@ export default function DashboardHero({
         aria-hidden="true"
         className="absolute top-6 right-1/3 -z-10 size-40 animate-blob rounded-full bg-accent-300/45 blur-3xl [animation-delay:-14s]"
       />
-      <div className="flex items-end gap-4">
-        <div className="min-w-0 flex-1 space-y-4">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-6 md:gap-x-10">
+        <div className="col-start-1 row-start-1 min-w-0 space-y-4 self-center">
           <div className="space-y-1.5">
             <h1 className="animate-fade-up text-3xl font-extrabold text-ink-900 sm:text-4xl">
               {title}
@@ -72,15 +72,30 @@ export default function DashboardHero({
             </div>
           )}
         </div>
-        <div className="w-20 shrink-0 animate-pop-in self-start sm:w-32 sm:self-end md:w-40">
-          <WorkerFigure {...FIGURES[figure]} wave className="w-full" />
+        <div
+          className={cn(
+            'relative col-start-2 row-start-1 w-24 self-start sm:w-32 md:row-span-2 md:self-end',
+            stats ? 'md:w-52 lg:w-60' : 'md:w-36 lg:w-40',
+          )}
+        >
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-[2%] bottom-[3%] -z-10 aspect-square animate-pop-in rounded-full bg-linear-to-br from-white via-brand-200/80 to-lilac-300/70 shadow-inner ring-4 ring-white/70"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-[-6%] bottom-[-3%] -z-10 aspect-square animate-spin-slow rounded-full border-2 border-dashed border-white/90"
+          />
+          <div className="animate-pop-in [animation-delay:120ms]">
+            <WorkerFigure {...FIGURES[figure]} wave className="w-full" />
+          </div>
         </div>
+        {stats && (
+          <div className="col-span-2 row-start-2 grid animate-fade-up grid-cols-2 gap-3 [animation-delay:240ms] md:col-span-1 lg:auto-cols-fr lg:grid-flow-col">
+            {stats}
+          </div>
+        )}
       </div>
-      {stats && (
-        <div className="mt-6 grid animate-fade-up grid-cols-2 gap-3 [animation-delay:240ms] lg:grid-cols-4">
-          {stats}
-        </div>
-      )}
     </section>
   );
 }

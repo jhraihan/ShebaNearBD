@@ -1,19 +1,13 @@
-import { Droplets, Sparkles, Zap } from 'lucide-react';
+import { Sparkles, Zap } from 'lucide-react';
 import { useRef } from 'react';
 import { cn } from '@/lib/cn';
 import WorkerFigure from './WorkerFigure';
 
 const ICONS = [
-  { icon: Zap, position: 'left-[14%] top-[2%]', tone: 'bg-electric-300 text-ink-900', depth: 22 },
-  {
-    icon: Droplets,
-    position: 'right-[2%] top-[30%]',
-    tone: 'bg-brand-200 text-brand-700',
-    depth: 28,
-  },
+  { icon: Zap, position: 'left-[12%] top-[6%]', tone: 'bg-electric-300 text-ink-900', depth: 22 },
   {
     icon: Sparkles,
-    position: 'left-[0%] top-[54%]',
+    position: 'left-[0%] top-[56%]',
     tone: 'bg-accent-300 text-ink-900',
     depth: 26,
   },
@@ -22,14 +16,14 @@ const ICONS = [
 const CREW = [
   {
     key: 'electrician',
-    width: 'w-[31%]',
+    width: 'w-[33%]',
     depth: -8,
     delay: 150,
     figure: { hat: 'helmet', hatColor: '#ffc23d', shirt: '#2b7bf6', tool: 'drill', mustache: true },
   },
   {
     key: 'cleaner',
-    width: 'z-10 -mx-[3%] w-[36%]',
+    width: 'z-10 -mx-[3%] w-[38%]',
     depth: -14,
     delay: 300,
     figure: {
@@ -45,7 +39,7 @@ const CREW = [
   },
   {
     key: 'plumber',
-    width: 'w-[31%]',
+    width: 'w-[33%]',
     depth: -8,
     delay: 450,
     figure: { hat: 'cap', hatColor: '#1fb989', shirt: '#1fb989', skin: '#b97a50', tool: 'wrench' },
@@ -62,6 +56,20 @@ export function FloatingChip({ className, depth = 14, delay = 0, children }) {
       >
         {children}
       </div>
+    </div>
+  );
+}
+
+export function SpeechBubble({ className, children }) {
+  return (
+    <div className={cn('parallax absolute z-20', className)} style={{ '--depth': 18 }}>
+      <p className="relative animate-pop-in rounded-3xl rounded-bl-md bg-white px-4 py-2.5 font-display text-base leading-tight font-bold text-ink-900 shadow-xl ring-2 shadow-brand-500/15 ring-ink-900 [animation-delay:1.1s]">
+        {children}
+        <span
+          aria-hidden="true"
+          className="absolute -bottom-2 left-3 size-4 rotate-45 rounded-sm bg-white ring-2 ring-ink-900 [clip-path:polygon(100%_0,100%_100%,0_100%)]"
+        />
+      </p>
     </div>
   );
 }
@@ -124,11 +132,7 @@ export default function WorkerCrew({ className, children }) {
         {CREW.map(({ key, width, depth, delay, figure, mirrored }) => (
           <div key={key} className={cn('parallax', width)} style={{ '--depth': depth }}>
             <div className="animate-pop-in" style={{ animationDelay: `${delay}ms` }}>
-              <WorkerFigure
-                {...figure}
-                delay={delay * 4}
-                className={cn('w-full', mirrored && '-scale-x-100')}
-              />
+              <WorkerFigure {...figure} flip={mirrored} delay={delay * 4} className="w-full" />
             </div>
           </div>
         ))}

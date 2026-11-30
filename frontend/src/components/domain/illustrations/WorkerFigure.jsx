@@ -1,79 +1,103 @@
+import { useId, useRef } from 'react';
 import { cn } from '@/lib/cn';
+import {
+  Badge,
+  Belt,
+  Boot,
+  Cap,
+  Hair,
+  Hand,
+  Helmet,
+  HijabBack,
+  HijabBand,
+  Limb,
+  Tool,
+} from './mascotParts';
+import { INK, line, shade, thin } from './mascotStyle';
+import useMascotMotion from './useMascotMotion';
 
-const DARK = '#2b3467';
-const METAL = '#a9b4d6';
+const TORSO = 'M66 134Q68 124 82 124H118Q132 124 134 134L140 196Q141 208 128 208H72Q59 208 60 196Z';
+const MOUTH = 'M-11 0Q0 18 11 0Q0 3-11 0Z';
+const ARMS = {
+  left: 'M72 140Q58 160 54 182',
+  right: 'M128 140Q142 160 146 182',
+  wave: 'M128 140Q152 130 160 106',
+};
+const HEAD = { cx: 100, cy: 80, rx: 45, ry: 42 };
+const HIJAB_FACE = { cx: 100, cy: 90, rx: 37, ry: 35 };
+const NECK = { transformOrigin: '100px 124px' };
 
-function Tool({ type, accent }) {
-  if (type === 'wrench') {
-    return (
-      <g transform="rotate(-24 34 158)">
-        <rect x="30" y="148" width="8" height="46" rx="4" fill={METAL} />
-        <path d="M24 192a10 10 0 1 0 20 0l-4-2v6h-12v-6z" fill={METAL} />
+function Eye({ x }) {
+  return (
+    <g>
+      <ellipse cx={x} cy="88" rx="9" ry="10.5" fill="#fff" {...thin} />
+      <g className="mascot-pupil">
+        <ellipse cx={x} cy="89" rx="5.8" ry="6.8" fill={INK} />
+        <circle cx={x + 2} cy="86" r="2.3" fill="#fff" />
+        <circle cx={x - 2.2} cy="92.5" r="1.1" fill="#fff" />
       </g>
-    );
-  }
-  if (type === 'drill') {
-    return (
-      <g>
-        <rect x="4" y="146" width="16" height="6" rx="3" fill={METAL} />
-        <rect x="16" y="140" width="36" height="18" rx="8" fill={accent} />
-        <rect x="28" y="154" width="12" height="24" rx="4" fill={DARK} />
-        <circle cx="44" cy="149" r="3" fill="#fff" opacity="0.7" />
-      </g>
-    );
-  }
-  if (type === 'roller') {
-    return (
-      <g>
-        <path
-          d="M34 160v20h-12v6"
-          fill="none"
-          stroke={DARK}
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
-        <rect x="2" y="184" width="40" height="14" rx="7" fill={accent} />
-      </g>
-    );
-  }
-  if (type === 'spray') {
-    return (
-      <g>
-        <rect x="20" y="138" width="22" height="12" rx="4" fill={DARK} />
-        <path d="M18 142h-8" stroke={DARK} strokeWidth="4" strokeLinecap="round" />
-        <rect x="22" y="148" width="20" height="34" rx="7" fill={accent} />
-        <rect x="26" y="156" width="12" height="10" rx="3" fill="#fff" opacity="0.6" />
-      </g>
-    );
-  }
-  return null;
+    </g>
+  );
 }
 
-function Headwear({ type, color, hair }) {
-  if (type === 'helmet') {
-    return (
-      <g>
-        <path d="M80 26c-19 0-33 13-34 32h68c-1-19-15-32-34-32z" fill={color} />
-        <rect x="40" y="54" width="80" height="9" rx="4.5" fill={color} />
-        <rect x="76" y="27" width="8" height="27" rx="4" fill="#fff" opacity="0.45" />
+function Face({ skin, hair, mustache, mouthClip, phase }) {
+  return (
+    <g>
+      <g className="mascot-brows" fill="none" {...line} strokeWidth="3.4">
+        <path d="M73 76q9-6 18 0" />
+        <path d="M109 76q9-6 18 0" />
       </g>
-    );
-  }
-  if (type === 'cap') {
-    return (
-      <g>
-        <path d="M50 54c0-17 13-28 30-28s30 11 30 28z" fill={color} />
-        <path d="M100 50c14 0 26 3 26 8s-12 4-26 2z" fill={color} />
-        <circle cx="80" cy="27" r="3.5" fill="#fff" opacity="0.6" />
+      <g className="mascot-eyes">
+        <g className="svg-part origin-center animate-blink" style={phase}>
+          <Eye x={82} />
+          <Eye x={118} />
+        </g>
       </g>
-    );
-  }
-  if (type === 'none') {
-    return (
-      <path d="M50 58c-1-20 12-32 30-32s31 12 30 32c-8-10-18-14-30-14s-22 4-30 14z" fill={hair} />
-    );
-  }
-  return null;
+      <g className="mascot-closed" fill="none" {...line} strokeWidth="3.4">
+        <path d="M74 90q8-8 16 0" />
+        <path d="M110 90q8-8 16 0" />
+      </g>
+      <path
+        d="M96.5 98q3.5 3 7 0"
+        fill="none"
+        stroke={shade(skin, -0.4)}
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <ellipse cx="72" cy="104" rx="6.5" ry="4" fill="#ff6b5b" opacity="0.32" />
+      <ellipse cx="128" cy="104" rx="6.5" ry="4" fill="#ff6b5b" opacity="0.32" />
+      <g transform={`translate(100 ${mustache ? 108 : 105})`}>
+        <path d={MOUTH} fill="#6b2737" />
+        <ellipse cy="8" rx="6.5" ry="3.8" fill="#ff8b7b" clipPath={`url(#${mouthClip})`} />
+        <path d={MOUTH} fill="none" {...thin} />
+      </g>
+      {mustache && (
+        <path
+          d="M86 104q7-7 14-2q7-5 14 2q-7 5-14 1q-7 4-14-1z"
+          fill={hair}
+          {...thin}
+          strokeWidth="2"
+        />
+      )}
+    </g>
+  );
+}
+
+function Head({ skin, shape, clip }) {
+  return (
+    <g>
+      <ellipse {...shape} fill={shade(skin, -0.16)} />
+      <ellipse
+        cx={shape.cx + 7}
+        cy={shape.cy - 5}
+        rx={shape.rx - 2}
+        ry={shape.ry - 2}
+        fill={skin}
+        clipPath={`url(#${clip})`}
+      />
+      <ellipse {...shape} fill="none" {...line} />
+    </g>
+  );
 }
 
 export default function WorkerFigure({
@@ -87,133 +111,167 @@ export default function WorkerFigure({
   toolColor = '#ff6b5b',
   wave = false,
   mustache = false,
+  flip = false,
   delay = 0,
   className,
   title,
 }) {
+  const ref = useRef(null);
+  const hop = useMascotMotion(ref, flip);
+  const uid = useId().replace(/[^\w-]/g, '');
+  const ids = { head: `${uid}h`, torso: `${uid}t`, mouth: `${uid}m`, sticker: `${uid}s` };
   const hijab = hat === 'hijab';
+  const face = hijab ? HIJAB_FACE : HEAD;
+  const phase = { animationDelay: `-${delay}ms` };
+
   return (
     <svg
-      viewBox="0 0 160 240"
+      ref={ref}
+      viewBox="0 0 200 260"
       role={title ? 'img' : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : 'true'}
-      className={cn('overflow-visible', className)}
+      onPointerEnter={hop}
+      className={cn('mascot overflow-visible', flip && '-scale-x-100', className)}
+      style={{ '--glance-delay': `-${delay}ms` }}
     >
-      <ellipse cx="80" cy="230" rx="46" ry="7" fill="#1e2552" opacity="0.12" />
-      <g className="svg-part origin-bottom animate-sway" style={{ animationDelay: `${delay}ms` }}>
-        <rect x="58" y="160" width="19" height="62" rx="9" fill={pants} />
-        <rect x="83" y="160" width="19" height="62" rx="9" fill={pants} />
-        <ellipse cx="66" cy="225" rx="15" ry="7" fill={DARK} />
-        <ellipse cx="95" cy="225" rx="15" ry="7" fill={DARK} />
+      <defs>
+        <clipPath id={ids.head}>
+          <ellipse {...face} />
+        </clipPath>
+        <clipPath id={ids.torso}>
+          <path d={TORSO} />
+        </clipPath>
+        <clipPath id={ids.mouth}>
+          <path d={MOUTH} />
+        </clipPath>
+        <filter id={ids.sticker} x="-25%" y="-25%" width="150%" height="150%">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="3.5" result="grow" />
+          <feFlood floodColor="#fff" />
+          <feComposite in2="grow" operator="in" result="edge" />
+          <feGaussianBlur in="grow" stdDeviation="4" />
+          <feOffset dy="5" result="drop" />
+          <feFlood floodColor={INK} floodOpacity="0.16" />
+          <feComposite in2="drop" operator="in" result="shadow" />
+          <feMerge>
+            <feMergeNode in="shadow" />
+            <feMergeNode in="edge" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
 
-        <Tool type={tool} accent={toolColor} />
-        <rect
-          x="28"
-          y="100"
-          width="19"
-          height="58"
-          rx="9.5"
-          fill={shirt}
-          transform="rotate(12 37 104)"
-        />
-        <circle cx="34" cy="158" r="9" fill={skin} />
+      <ellipse
+        cx="100"
+        cy="249"
+        rx="52"
+        ry="8"
+        fill={INK}
+        opacity="0.14"
+        className="svg-part origin-center animate-mascot-shadow"
+        style={phase}
+      />
+      <g filter={`url(#${ids.sticker})`}>
+        <g className="mascot-hop">
+          <g className="animate-mascot-bob" style={phase}>
+            <Limb d="M84 198V230" color={pants} width={15} />
+            <Limb d="M116 198V230" color={pants} width={15} />
+            <Boot x={84} />
+            <Boot x={116} />
 
-        <rect x="72" y="84" width="16" height="16" rx="6" fill={skin} />
-        <rect x="45" y="94" width="70" height="76" rx="26" fill={shirt} />
-        <path
-          d="M70 95l10 13 10-13"
-          fill="none"
-          stroke="#fff"
-          strokeWidth="4"
-          strokeLinejoin="round"
-          opacity="0.8"
-        />
-        <rect x="45" y="148" width="70" height="10" rx="3" fill="#8b5e3c" />
-        <rect x="90" y="150" width="16" height="17" rx="4" fill="#a8754a" />
-        <rect x="56" y="112" width="14" height="10" rx="3" fill="#fff" opacity="0.35" />
+            <Limb d={ARMS.left} color={shirt} />
+            {wave ? (
+              <g
+                className="animate-wave"
+                style={{ transformOrigin: '128px 140px', animationDelay: `${400 - delay}ms` }}
+              >
+                <Limb d={ARMS.wave} color={shirt} />
+                <Hand x={163} y={98} skin={skin} />
+              </g>
+            ) : (
+              <Limb d={ARMS.right} color={shirt} />
+            )}
 
-        {wave ? (
-          <g
-            className="svg-part origin-bottom animate-wave"
-            style={{ animationDelay: `${delay + 400}ms` }}
-          >
-            <rect
-              x="111"
-              y="56"
-              width="19"
-              height="54"
-              rx="9.5"
-              fill={shirt}
-              transform="rotate(14 120 108)"
-            />
-            <circle cx="133" cy="58" r="10" fill={skin} />
-          </g>
-        ) : (
-          <g>
-            <rect
-              x="113"
-              y="100"
-              width="19"
-              height="58"
-              rx="9.5"
-              fill={shirt}
-              transform="rotate(-12 123 104)"
-            />
-            <circle cx="126" cy="158" r="9" fill={skin} />
-          </g>
-        )}
-
-        {hijab ? (
-          <g>
-            <circle cx="80" cy="60" r="36" fill={hatColor} />
+            <path d={TORSO} fill={shirt} />
+            <g clipPath={`url(#${ids.torso})`}>
+              <rect x="40" y="195" width="120" height="20" fill={pants} />
+              <rect x="40" y="184" width="120" height="11" fill="#7a4b2e" {...thin} />
+              <path d="M40 118H82Q72 160 78 214H40Z" fill={INK} opacity="0.18" />
+            </g>
+            <path d={TORSO} fill="none" {...line} />
             <path
-              d="M46 74c4 28 18 42 34 42s30-14 34-42l6 30c-8 16-24 26-40 26s-32-10-40-26z"
-              fill={hatColor}
-            />
-            <ellipse cx="80" cy="68" rx="21" ry="24" fill={skin} />
-            <path
-              d="M58 60c2-14 11-20 22-20s20 6 22 20c-7-8-14-11-22-11s-15 3-22 11z"
-              fill={hatColor}
-            />
-            <path
-              d="M58 92q22 18 44 0"
+              d="M124 134q6 16 8 36"
               fill="none"
               stroke="#fff"
-              strokeWidth="2.5"
+              strokeWidth="4"
+              strokeLinecap="round"
               opacity="0.35"
             />
-          </g>
-        ) : (
-          <g>
-            <circle cx="50" cy="66" r="6" fill={skin} />
-            <circle cx="110" cy="66" r="6" fill={skin} />
-            <circle cx="80" cy="62" r="30" fill={skin} />
-            <path d="M51 60c-1-6 1-11 4-14v16z" fill={hair} />
-            <path d="M109 60c1-6-1-11-4-14v16z" fill={hair} />
-          </g>
-        )}
+            <rect
+              x="74"
+              y="140"
+              width="4.5"
+              height="10"
+              rx="2"
+              fill="#ff6b5b"
+              {...thin}
+              strokeWidth="2"
+            />
+            <rect
+              x="69"
+              y="146"
+              width="18"
+              height="16"
+              rx="3.5"
+              fill={shade(shirt, -0.12)}
+              {...thin}
+            />
+            <Badge />
+            <Belt />
+            <path d="M88 120L100 138L112 120z" fill={shade(skin, -0.22)} />
+            <path d="M84 123L100 139L91 148L79 129z" fill={shade(shirt, 0.3)} {...thin} />
+            <path d="M116 123L100 139L109 148L121 129z" fill={shade(shirt, 0.3)} {...thin} />
 
-        <g
-          className="svg-part origin-center animate-blink"
-          style={{ animationDelay: `${delay}ms` }}
-        >
-          <ellipse cx="70" cy="66" rx="3.4" ry="4.4" fill={DARK} />
-          <ellipse cx="90" cy="66" rx="3.4" ry="4.4" fill={DARK} />
+            <Tool type={tool} accent={toolColor} />
+            <Hand x={53} y={190} skin={skin} />
+            {!wave && <Hand x={147} y={190} skin={skin} />}
+
+            <g className="mascot-tilt">
+              <g className="animate-mascot-nod" style={{ ...NECK, ...phase }}>
+                {hijab ? (
+                  <HijabBack color={hatColor} />
+                ) : (
+                  <g>
+                    <circle cx="55" cy="90" r="9" fill={skin} {...thin} />
+                    <circle cx="145" cy="90" r="9" fill={skin} {...thin} />
+                  </g>
+                )}
+                <Head skin={skin} shape={face} clip={ids.head} />
+                {!hijab && hat !== 'none' && (
+                  <g clipPath={`url(#${ids.head})`}>
+                    <Hair color={hair} />
+                  </g>
+                )}
+                <Face
+                  skin={skin}
+                  hair={hair}
+                  mustache={mustache}
+                  mouthClip={ids.mouth}
+                  phase={phase}
+                />
+                <g
+                  className="animate-mascot-hat"
+                  style={{ ...NECK, animationDelay: `${180 - delay}ms` }}
+                >
+                  {hijab && <HijabBand color={hatColor} />}
+                  {hat === 'helmet' && <Helmet color={hatColor} />}
+                  {hat === 'cap' && <Cap color={hatColor} />}
+                  {hat === 'none' && <Hair color={hair} full />}
+                </g>
+              </g>
+            </g>
+          </g>
         </g>
-        <path
-          d="M65 57q5-3 9 0M86 57q5-3 9 0"
-          fill="none"
-          stroke={DARK}
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-        <circle cx="63" cy="76" r="5" fill="#ff6b5b" opacity="0.28" />
-        <circle cx="97" cy="76" r="5" fill="#ff6b5b" opacity="0.28" />
-        {mustache && <path d="M70 76q10-6 20 0q-10 3-20 0z" fill={hair} />}
-        <path d="M71 80q9 8 18 0" fill="none" stroke={DARK} strokeWidth="3" strokeLinecap="round" />
-
-        {!hijab && <Headwear type={hat} color={hatColor} hair={hair} />}
       </g>
     </svg>
   );
