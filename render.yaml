@@ -47,7 +47,9 @@ services:
       - key: ASSISTANT_ENVIRONMENT_ID
         sync: false
       - key: ASSISTANT_ENABLED
-        value: "false"
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
       - key: VAPID_PUBLIC_KEY
         sync: false
       - key: VAPID_PRIVATE_KEY

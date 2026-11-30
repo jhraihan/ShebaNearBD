@@ -1,6 +1,6 @@
 # Test plan
 
-SkillPass BD v1.0 — what is tested, how, and what "done" means.
+ShebaNear v1.0 — what is tested, how, and what "done" means.
 
 ## 1. Scope
 

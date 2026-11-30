@@ -50,13 +50,22 @@ def client():
     return _client
 
 
-def assistant_enabled():
+def uses_gemini():
+    return settings.ASSISTANT_PROVIDER == "gemini"
+
+
+def _provider_ready():
+    if uses_gemini():
+        return bool(settings.GEMINI_API_KEY)
     return bool(
-        settings.ASSISTANT_ENABLED
-        and settings.ANTHROPIC_API_KEY
+        settings.ANTHROPIC_API_KEY
         and settings.ASSISTANT_AGENT_ID
         and settings.ASSISTANT_ENVIRONMENT_ID
     )
+
+
+def assistant_enabled():
+    return bool(settings.ASSISTANT_ENABLED and _provider_ready())
 
 
 def assistant_mode():
@@ -91,10 +100,14 @@ def _count_message(user):
 
 
 def _new_conversation(user, now):
+    if uses_gemini():
+        return ChatConversation.objects.create(
+            user=user, session_id="gemini", busy_until=now + BUSY_FOR, last_used_at=now
+        )
     session = client().beta.sessions.create(
         agent=settings.ASSISTANT_AGENT_ID,
         environment_id=settings.ASSISTANT_ENVIRONMENT_ID,
-        title=f"SkillPass user {user.pk}",
+        title=f"ShebaNear user {user.pk}",
         metadata={"user_id": str(user.pk), "role": user.role},
         budget={
             "type": "limit",

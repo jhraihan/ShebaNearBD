@@ -18,7 +18,7 @@ The profile (`/workers/<id>`) shows:
 
 | Section | What it tells you |
 |---|---|
-| Badges | **Identity verified** (NID checked by SkillPass), **Skill checked** (per skill, proof reviewed), **N verified jobs** |
+| Badges | **Identity verified** (NID checked by ShebaNear), **Skill checked** (per skill, proof reviewed), **N verified jobs** |
 | Trust score | 0–100 with a breakdown of 7 parts. Tap **How is this calculated?** for the explainer page. |
 | Verified work history | Jobs a real customer confirmed as done, newest first. Customer names are shortened (e.g. "Nusrat J."). |
 | Reviews | Overall stars plus quality, behaviour, on time and communication, and "would hire again". |
@@ -45,7 +45,7 @@ Identity verification shows **who** the worker is. It is not proof of skill — 
 
 ## Report a problem
 
-On a worker profile press **Report this profile**, or **Report** under a review. Choose a reason, add details if you like, and send. You must be signed in. Only the SkillPass team sees who reported.
+On a worker profile press **Report this profile**, or **Report** under a review. Choose a reason, add details if you like, and send. You must be signed in. Only the ShebaNear team sees who reported.
 
 ## Language
 

@@ -1,10 +1,25 @@
 import { useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScreenVoiceContext } from '@/app/screen-voice-context';
-import { canSpeak, SPEECH_LOCALES, speak, speechRecognition, stopSpeaking } from '@/lib/speech';
+import {
+  canSpeak,
+  onVoicesChanged,
+  recognitionErrorKey,
+  SPEECH_LOCALES,
+  speak,
+  speechRecognition,
+  stopSpeaking,
+  textLanguage,
+  voicesReady,
+} from '@/lib/speech';
 
-export function useReadAloud() {
+function useVoicesVersion() {
+  return useSyncExternalStore(onVoicesChanged, voicesReady, () => false);
+}
+
+export function useReadAloud(text) {
   const { i18n } = useTranslation();
+  useVoicesVersion();
   const [speaking, setSpeaking] = useState(false);
   const audioRef = useRef(null);
 
@@ -16,12 +31,10 @@ export function useReadAloud() {
   }, []);
 
   const read = useCallback(
-    (text, audioSrc) => {
+    (content, audioSrc) => {
       stop();
-      if (
-        canSpeak(i18n.language) &&
-        speak(text, i18n.language, { onEnd: () => setSpeaking(false) })
-      ) {
+      const lang = textLanguage(content, i18n.language);
+      if (canSpeak(lang) && speak(content, lang, { onEnd: () => setSpeaking(false) })) {
         setSpeaking(true);
         return true;
       }
@@ -38,12 +51,14 @@ export function useReadAloud() {
 
   useEffect(() => stop, [stop]);
 
-  return { supported: canSpeak(i18n.language), speaking, read, stop };
+  return { supported: canSpeak(textLanguage(text, i18n.language)), speaking, read, stop };
 }
 
 export function useVoiceTyping(onText) {
   const { i18n } = useTranslation();
   const [listening, setListening] = useState(false);
+  const [heard, setHeard] = useState('');
+  const [errorKey, setErrorKey] = useState(null);
   const recognitionRef = useRef(null);
   const Recognition = speechRecognition();
 
@@ -51,27 +66,41 @@ export function useVoiceTyping(onText) {
     if (!Recognition || listening) return;
     const recognition = new Recognition();
     recognition.lang = SPEECH_LOCALES[i18n.language] ?? i18n.language;
-    recognition.interimResults = false;
+    recognition.interimResults = true;
     recognition.maxAlternatives = 1;
     recognition.onresult = (event) => {
-      const text = Array.from(event.results)
+      const results = Array.from(event.results);
+      const finished = results.filter((result) => result.isFinal);
+      setHeard(results.map((result) => result[0].transcript).join(' '));
+      const text = finished
         .map((result) => result[0].transcript)
         .join(' ')
         .trim();
-      if (text) onText(text);
+      if (text && finished.length === results.length) onText(text);
     };
-    recognition.onend = () => setListening(false);
-    recognition.onerror = () => setListening(false);
+    recognition.onend = () => {
+      setListening(false);
+      setHeard('');
+    };
+    recognition.onerror = (event) => {
+      setErrorKey(recognitionErrorKey(event.error));
+      setListening(false);
+    };
     recognitionRef.current = recognition;
-    recognition.start();
-    setListening(true);
+    setErrorKey(null);
+    try {
+      recognition.start();
+      setListening(true);
+    } catch {
+      setErrorKey('voice.errors.generic');
+    }
   };
 
   const stop = () => recognitionRef.current?.stop();
 
   useEffect(() => () => recognitionRef.current?.abort(), []);
 
-  return { supported: Boolean(Recognition), listening, start, stop };
+  return { supported: Boolean(Recognition), listening, heard, errorKey, start, stop };
 }
 
 export function useScreenVoice(text) {

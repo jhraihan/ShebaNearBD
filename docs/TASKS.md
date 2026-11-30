@@ -1,4 +1,4 @@
-# SkillPass BD — Task List
+# ShebaNear — Task List
 
 Work is delivered **part by part** (PRD §17). Each part: the lead builds backend + hooks + member pages in the master copy, pushes the lead files with `sync_lead.py`, then sends each member a zip from `make_zips.py --part <key>`.
 

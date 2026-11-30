@@ -7,7 +7,7 @@ const SIZES = { md: 'size-11', lg: 'size-14' };
 
 export default function ReadAloudButton({ text, audioSrc, size = 'md', className }) {
   const { t } = useTranslation();
-  const { supported, speaking, read, stop } = useReadAloud();
+  const { supported, speaking, read, stop } = useReadAloud(text);
   if ((!supported && !audioSrc) || (!text && !audioSrc)) return null;
 
   return (

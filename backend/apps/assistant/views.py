@@ -13,7 +13,7 @@ from apps.workers.models import WorkerProfile
 from apps.workers.serializers import WorkerCardSerializer
 from apps.workers.views import with_relations
 
-from . import demo, services
+from . import demo, gemini, services
 
 
 class MessageSerializer(serializers.Serializer):
@@ -75,7 +75,8 @@ class AssistantMessageView(APIView):
             events = demo.stream_reply(request.user, text)
         else:
             conversation = services.start_turn(request.user)
-            events = services.stream_turn(request.user, conversation, text)
+            run = gemini.stream_turn if services.uses_gemini() else services.stream_turn
+            events = run(request.user, conversation, text)
         response = StreamingHttpResponse(
             _lines(request, events), content_type="application/x-ndjson; charset=utf-8"
         )

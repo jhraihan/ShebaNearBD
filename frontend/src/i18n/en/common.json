@@ -1,5 +1,5 @@
 {
-  "appName": "SkillPass BD",
+  "appName": "ShebaNear",
   "tagline": "Verified skills. Trusted work.",
   "actions": {
     "save": "Save",
@@ -15,7 +15,7 @@
     "delete": "Delete",
     "search": "Search",
     "logout": "Log out",
-    "logoutConfirm": "Log out of SkillPass?",
+    "logoutConfirm": "Log out of ShebaNear?",
     "login": "Log in",
     "viewAll": "View all",
     "reload": "Reload page"
@@ -173,7 +173,7 @@
     "evidenceVerified": "Skill checked",
     "verifiedJobs_one": "{{count}} verified job",
     "verifiedJobs_other": "{{count}} verified jobs",
-    "newOnSkillPass": "New on SkillPass",
+    "newOnSkillPass": "New on ShebaNear",
     "trust": "Trust {{score}}",
     "trustLabel": "Trust score",
     "reviews_one": "{{count}} review",
@@ -191,7 +191,7 @@
     "actor": {
       "CUSTOMER": "By the customer",
       "WORKER": "By the worker",
-      "ADMIN": "By SkillPass support",
+      "ADMIN": "By ShebaNear support",
       "SYSTEM": "Automatically"
     },
     "slots": {
@@ -235,7 +235,7 @@
       "cancellation": "Cancelled {{cancelled}} of {{accepted}} accepted jobs",
       "response": "Usually replies in {{median_minutes}} minutes",
       "responseHours": "Usually replies in {{hours}} hours",
-      "identityYes": "NID checked by SkillPass",
+      "identityYes": "NID checked by ShebaNear",
       "identityNo": "Identity not checked yet",
       "experience": "{{years}} years of experience (full points at 10)"
     }
@@ -342,7 +342,7 @@
       },
       "BOOKING_DISPUTED": {
         "title": "A problem was reported with a job",
-        "body": "{{category}} — the SkillPass team will check."
+        "body": "{{category}} — the ShebaNear team will check."
       },
       "DISPUTE_RESOLVED": {
         "title": "Problem resolved: {{category}}",
@@ -374,7 +374,14 @@
     "listen": "Read this screen aloud",
     "stop": "Stop reading",
     "speak": "Speak",
-    "listening": "Listening… tap to stop"
+    "listening": "Listening… tap to stop",
+    "errors": {
+      "blocked": "Microphone is blocked. Allow the microphone for this site in your browser settings.",
+      "network": "Voice typing needs Google Chrome or Edge with internet. It does not work in Brave or Firefox.",
+      "noSpeech": "I didn't hear anything. Tap the button and speak again.",
+      "language": "This browser cannot type this language by voice. Try Chrome on Android.",
+      "generic": "Voice typing stopped. Please try again."
+    }
   },
   "offline": {
     "banner": "No internet. Some things will not work until you are back online."
@@ -395,24 +402,24 @@
   },
   "push": {
     "title": "Get alerts on this phone",
-    "text": "New jobs, replies and reminders will show up even when SkillPass is closed.",
+    "text": "New jobs, replies and reminders will show up even when ShebaNear is closed.",
     "enable": "Turn on alerts",
     "disable": "Turn off",
     "dismiss": "Not now",
     "turnedOn": "Alerts are on for this phone",
-    "denied": "Alerts are blocked. Allow notifications for SkillPass in your browser settings.",
+    "denied": "Alerts are blocked. Allow notifications for ShebaNear in your browser settings.",
     "failed": "Could not turn on alerts. Please try again.",
-    "iosHint": "On iPhone, tap Share, then Add to Home Screen, and open SkillPass from there to get alerts.",
+    "iosHint": "On iPhone, tap Share, then Add to Home Screen, and open ShebaNear from there to get alerts.",
     "settingsTitle": "Phone alerts",
     "onHere": "On for this phone.",
     "offHere": "Off for this phone.",
-    "blocked": "Blocked in your browser settings. Allow notifications for SkillPass to turn them on.",
+    "blocked": "Blocked in your browser settings. Allow notifications for ShebaNear to turn them on.",
     "unsupported": "This browser cannot show alerts. Try Chrome on Android.",
     "notReady": "Alerts are not available yet."
   },
   "assistant": {
-    "open": "Ask SkillPass",
-    "title": "SkillPass assistant",
+    "open": "Ask ShebaNear",
+    "title": "ShebaNear assistant",
     "close": "Close assistant",
     "startOver": "Start a new chat",
     "placeholder": "Type your question…",
@@ -437,9 +444,10 @@
       "assistant_timeout": "That took too long. Please ask again.",
       "assistant_unavailable": "The assistant is busy right now. Please try again in a minute.",
       "assistant_session_limit": "This chat is full. Tap start over to begin a new one.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "assistant_rate_limited": "Too many questions right now. Please wait a minute and try again."
     },
     "demoBadge": "Demo",
-    "demoNote": "Demo mode: quick answers from SkillPass data. Full AI answers come later."
+    "demoNote": "Demo mode: quick answers from ShebaNear data. Full AI answers come later."
   }
 }

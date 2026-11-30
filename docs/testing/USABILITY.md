@@ -15,7 +15,7 @@ Plan and script for testing the worker app with real technicians who have limite
 
 ## Setup
 
-- An Android phone with SkillPass added to the home screen, Bengali voice (Google TTS) installed, volume on.
+- An Android phone with ShebaNear added to the home screen, Bengali voice (Google TTS) installed, volume on.
 - Staging site with demo data (`seed_demo`). A test account per participant with a temporary PIN.
 - One **moderator** (talks) and one **note-taker** (writes, times). Sessions ~30 minutes, in a quiet place.
 - Ask permission before taking notes or recording the screen. Do not record faces.

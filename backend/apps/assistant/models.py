@@ -12,6 +12,7 @@ class ChatConversation(models.Model):
     session_id = models.CharField(max_length=100)
     is_closed = models.BooleanField(default=False)
     busy_until = models.DateTimeField(blank=True, null=True)
+    history = models.JSONField(default=list, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     last_used_at = models.DateTimeField(default=timezone.now)
 
