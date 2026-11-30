@@ -356,6 +356,14 @@
       "VERIFICATION_REJECTED": {
         "title": "Your documents were not accepted",
         "body": "{{reason}}"
+      },
+      "REMINDER_DAY_BEFORE": {
+        "title": "Tomorrow: {{category}}",
+        "body": "{{slot}}, {{area}}. With {{name}}."
+      },
+      "REMINDER_SOON": {
+        "title": "In about an hour: {{category}}",
+        "body": "{{slot}}, {{area}}. With {{name}}."
       }
     }
   },

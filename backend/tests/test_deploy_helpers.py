@@ -27,5 +27,5 @@ def test_timeouts_endpoint_expires_old_requests(api_client, settings, booking):
 
     response = api_client.post(URL, HTTP_X_CRON_TOKEN="s3cret-token")
 
-    assert response.json() == {"expired": 1, "auto_closed": 0}
+    assert response.json() == {"expired": 1, "auto_closed": 0, "reminders": 0}
     assert Booking.objects.get().status == "EXPIRED"

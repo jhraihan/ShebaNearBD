@@ -17,6 +17,8 @@ class Notification(models.Model):
         BOOKING_DISPUTED = "BOOKING_DISPUTED", "Booking disputed"
         DISPUTE_RESOLVED = "DISPUTE_RESOLVED", "Dispute resolved"
         REVIEW_RECEIVED = "REVIEW_RECEIVED", "Review received"
+        REMINDER_DAY_BEFORE = "REMINDER_DAY_BEFORE", "Job tomorrow"
+        REMINDER_SOON = "REMINDER_SOON", "Job starts soon"
         VERIFICATION_APPROVED = "VERIFICATION_APPROVED", "Verification approved"
         VERIFICATION_REJECTED = "VERIFICATION_REJECTED", "Verification rejected"
 

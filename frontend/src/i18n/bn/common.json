@@ -356,6 +356,14 @@
       "VERIFICATION_REJECTED": {
         "title": "আপনার কাগজ গ্রহণ করা হয়নি",
         "body": "{{reason}}"
+      },
+      "REMINDER_DAY_BEFORE": {
+        "title": "আগামীকাল: {{category}}",
+        "body": "{{slot}}, {{area}}। সাথে: {{name}}"
+      },
+      "REMINDER_SOON": {
+        "title": "প্রায় এক ঘণ্টা পর: {{category}}",
+        "body": "{{slot}}, {{area}}। সাথে: {{name}}"
       }
     }
   },

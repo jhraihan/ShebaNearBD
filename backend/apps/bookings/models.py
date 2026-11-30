@@ -105,6 +105,8 @@ class Booking(TimeStampedModel):
     accepted_at = models.DateTimeField(blank=True, null=True)
     started_at = models.DateTimeField(blank=True, null=True)
     work_done_at = models.DateTimeField(blank=True, null=True)
+    reminded_day_before_at = models.DateTimeField(blank=True, null=True)
+    reminded_soon_at = models.DateTimeField(blank=True, null=True)
     closed_at = models.DateTimeField(blank=True, null=True)
     cancelled_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
