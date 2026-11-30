@@ -12,7 +12,7 @@ This guide puts the whole app online for a demo using [Render](https://render.co
 | `skillpass-api` | Django API (Gunicorn), runs migrations on every start |
 | `skillpass-web` | React app as a static site with SPA rewrites |
 
-The booking timeouts (24 h to answer a request, 72 h to confirm a finished job) run every 15 minutes from `.github/workflows/timeouts.yml`, which calls a token-protected endpoint. This works on free plans.
+The booking timeouts (24 h to answer a request, 72 h to confirm a finished job) and the job reminders (the evening before, from 6 pm, and about an hour before the time slot) run every 15 minutes from `.github/workflows/timeouts.yml`, which calls a token-protected endpoint. This works on free plans.
 
 ## Steps
 
@@ -39,7 +39,7 @@ The booking timeouts (24 h to answer a request, 72 h to confirm a finished job) 
    - `API_URL` = `https://skillpass-api-e339.onrender.com/api/v1`
    - `CRON_TOKEN` = the value Render generated for `CRON_TOKEN` on `skillpass-api`
 
-   Run it once by hand from the *Actions* tab (*Booking timeouts* → *Run workflow*) and check it returns `{"expired": …, "auto_closed": …}`.
+   Run it once by hand from the *Actions* tab (*Booking timeouts* → *Run workflow*) and check it returns `{"expired": …, "auto_closed": …, "reminders": …}`.
 8. **Smoke test.** Open the web URL, register a customer and a worker, book, accept, complete, confirm, review. Check `/api/docs/` loads.
 
 ## Things to know about the free plan

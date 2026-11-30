@@ -7,7 +7,7 @@ on:
 
 jobs:
   process:
-    name: Expire and auto-close bookings
+    name: Expire, auto-close and remind bookings
     runs-on: ubuntu-latest
     steps:
       - name: Call the timeouts endpoint

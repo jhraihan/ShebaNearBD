@@ -1,9 +1,13 @@
+from datetime import datetime, time, timedelta
+
 from django.conf import settings
 from django.db import transaction
 from django.db.models import Count, F, Q
 from django.utils import timezone
 from rest_framework import serializers
 
+from apps.notifications.models import Notification
+from apps.notifications.services import booking_data, notify
 from apps.workers.models import WorkerProfile
 from apps.workers.services import is_setup_complete
 from common.images import to_jpeg
@@ -281,7 +285,86 @@ def process_timeouts(now=None):
             except InvalidTransition:
                 continue
             counts[key] += 1
+    counts["reminders"] = send_reminders(now)
     return counts
+
+
+SLOT_START_HOURS = {
+    ServiceRequest.TimeSlot.MORNING: 8,
+    ServiceRequest.TimeSlot.AFTERNOON: 12,
+    ServiceRequest.TimeSlot.EVENING: 17,
+}
+SLOT_NAMES = {
+    ServiceRequest.TimeSlot.MORNING: {
+        "name_en": "Morning (8am–12pm)",
+        "name_bn": "সকাল (৮টা–১২টা)",
+    },
+    ServiceRequest.TimeSlot.AFTERNOON: {
+        "name_en": "Afternoon (12pm–5pm)",
+        "name_bn": "দুপুর (১২টা–৫টা)",
+    },
+    ServiceRequest.TimeSlot.EVENING: {
+        "name_en": "Evening (5pm–9pm)",
+        "name_bn": "সন্ধ্যা (৫টা–৯টা)",
+    },
+}
+
+
+def _slot_start(day, slot):
+    return timezone.make_aware(datetime.combine(day, time(SLOT_START_HOURS[slot])))
+
+
+def _remind(queryset, field, notification_type, now):
+    sent = 0
+    queryset = queryset.select_related(
+        "customer", "worker__user", "service_request__category", "service_request__area"
+    )
+    for booking in queryset:
+        claimed = Booking.objects.filter(pk=booking.pk, **{f"{field}__isnull": True}).update(
+            **{field: now}
+        )
+        if not claimed:
+            continue
+        slot = SLOT_NAMES[booking.service_request.preferred_slot]
+        customer_name = booking.customer.full_name.split()[0] if booking.customer.full_name else ""
+        notify(
+            booking.customer,
+            notification_type,
+            booking_data(booking, booking.worker.display_name, slot=slot),
+        )
+        notify(
+            booking.worker.user, notification_type, booking_data(booking, customer_name, slot=slot)
+        )
+        sent += 1
+    return sent
+
+
+def send_reminders(now=None):
+    now = now or timezone.now()
+    today = timezone.localtime(now).date()
+    accepted = Booking.objects.filter(status=S.ACCEPTED)
+    sent = 0
+    if timezone.localtime(now).hour >= settings.REMINDER_DAY_BEFORE_HOUR:
+        tomorrow = accepted.filter(
+            reminded_day_before_at__isnull=True,
+            service_request__preferred_date=today + timedelta(days=1),
+        )
+        sent += _remind(
+            tomorrow, "reminded_day_before_at", Notification.Type.REMINDER_DAY_BEFORE, now
+        )
+    starting = [
+        slot
+        for slot in SLOT_START_HOURS
+        if _slot_start(today, slot) - settings.REMINDER_SOON_LEAD <= now < _slot_start(today, slot)
+    ]
+    if starting:
+        soon = accepted.filter(
+            reminded_soon_at__isnull=True,
+            service_request__preferred_date=today,
+            service_request__preferred_slot__in=starting,
+        )
+        sent += _remind(soon, "reminded_soon_at", Notification.Type.REMINDER_SOON, now)
+    return sent
 
 
 PHOTO_MAX_SIZE = 1600

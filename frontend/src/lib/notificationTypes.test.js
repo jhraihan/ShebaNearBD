@@ -8,6 +8,9 @@ describe('notificationLink', () => {
 
     expect(notificationLink(job, 'WORKER')).toBe('/worker/requests/7');
     expect(notificationLink(update, 'CUSTOMER')).toBe('/customer/bookings/7');
+    expect(notificationLink({ type: 'REMINDER_SOON', data: { booking_id: 7 } }, 'WORKER')).toBe(
+      '/worker/jobs/7',
+    );
     expect(notificationLink({ type: 'VERIFICATION_REJECTED', data: {} }, 'WORKER')).toBe(
       '/worker/verification',
     );

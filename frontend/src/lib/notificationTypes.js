@@ -1,7 +1,9 @@
 import {
+  AlarmClock,
   BadgeCheck,
   Ban,
   BellRing,
+  CalendarClock,
   CheckCheck,
   CircleCheckBig,
   Clock,
@@ -29,6 +31,8 @@ export const NOTIFICATION_STYLE = {
   BOOKING_DISPUTED: { icon: TriangleAlert, tone: 'red' },
   DISPUTE_RESOLVED: { icon: Scale, tone: 'blue' },
   REVIEW_RECEIVED: { icon: Star, tone: 'yellow' },
+  REMINDER_DAY_BEFORE: { icon: CalendarClock, tone: 'blue' },
+  REMINDER_SOON: { icon: AlarmClock, tone: 'yellow' },
   VERIFICATION_APPROVED: { icon: BadgeCheck, tone: 'green' },
   VERIFICATION_REJECTED: { icon: FileX2, tone: 'red' },
 };

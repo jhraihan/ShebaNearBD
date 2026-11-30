@@ -55,6 +55,14 @@ TEMPLATES = {
         "bn": ("নতুন রিভিউ: {stars} তারা", "{category}"),
         "en": ("New review: {stars} stars", "{category}"),
     },
+    N.REMINDER_DAY_BEFORE: {
+        "bn": ("আগামীকাল: {category}", "{slot}, {area}। সাথে: {name}"),
+        "en": ("Tomorrow: {category}", "{slot}, {area}. With {name}."),
+    },
+    N.REMINDER_SOON: {
+        "bn": ("প্রায় এক ঘণ্টা পর: {category}", "{slot}, {area}। সাথে: {name}"),
+        "en": ("In about an hour: {category}", "{slot}, {area}. With {name}."),
+    },
     N.VERIFICATION_APPROVED: {
         "bn": ("আপনার কাগজ অনুমোদিত হয়েছে", "{subject}"),
         "en": ("Your documents were approved", "{subject}"),

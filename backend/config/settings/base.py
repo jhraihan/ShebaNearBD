@@ -145,6 +145,8 @@ JWT_WORKER_REFRESH_LIFETIME = timedelta(days=env.int("JWT_WORKER_REFRESH_DAYS", 
 
 BOOKING_RESPONSE_TIMEOUT = timedelta(hours=24)
 BOOKING_CONFIRMATION_TIMEOUT = timedelta(hours=72)
+REMINDER_DAY_BEFORE_HOUR = 18
+REMINDER_SOON_LEAD = timedelta(hours=1)
 MATCHING_WEIGHTS = {
     "skill": 30,
     "trust": 30,
