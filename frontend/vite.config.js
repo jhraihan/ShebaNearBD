@@ -35,6 +35,7 @@ const pwa = VitePWA({
     navigateFallback: '/index.html',
     navigateFallbackDenylist: [/^\/api\//, /^\/media\//, /^\/static\//],
     cleanupOutdatedCaches: true,
+    importScripts: ['push-sw.js'],
   },
 });
 

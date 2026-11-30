@@ -175,6 +175,18 @@ SUPPORT_PHONE = env("SUPPORT_PHONE", default="+8801700000000")
 SUPPORT_WHATSAPP = env("SUPPORT_WHATSAPP", default="8801700000000")
 SUPPORT_HOURS = env("SUPPORT_HOURS", default="9:00-21:00")
 
+VAPID_PUBLIC_KEY = env("VAPID_PUBLIC_KEY", default="")
+VAPID_PRIVATE_KEY = env("VAPID_PRIVATE_KEY", default="")
+VAPID_SUBJECT = env("VAPID_SUBJECT", default="https://skillpass-web-846w.onrender.com")
+PUSH_IN_BACKGROUND = env.bool("PUSH_IN_BACKGROUND", default=True)
+PUSH_TTL_SECONDS = 60 * 60 * 24
+PUSH_ENDPOINT_HOSTS = (
+    "fcm.googleapis.com",
+    "push.services.mozilla.com",
+    "push.apple.com",
+    "notify.windows.com",
+)
+
 SPECTACULAR_SETTINGS = {
     "TITLE": "SkillPass BD API",
     "DESCRIPTION": (

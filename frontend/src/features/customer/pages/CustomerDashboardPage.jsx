@@ -1,6 +1,7 @@
 import { CalendarCheck, ClipboardList, PlusCircle, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { PushPrompt } from '@/components/domain';
 import { useAuth } from '@/hooks/auth';
 import { useBookings, useServiceRequests } from '@/hooks/bookings';
 import { Button, Card, EmptyState, ErrorState, LoadingState } from '@/components/ui';
@@ -27,6 +28,8 @@ export default function CustomerDashboardPage() {
           {t('dashboard.newRequest')}
         </Button>
       </div>
+
+      <PushPrompt />
 
       <Card className="space-y-3">
         <div className="flex items-center justify-between gap-3">

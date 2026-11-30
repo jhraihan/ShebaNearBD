@@ -9,3 +9,4 @@ Pillow==13.0.0
 psycopg[binary]==3.3.6
 django-storages[s3]==1.14.6
 boto3==1.44.13
+pywebpush==2.5.0

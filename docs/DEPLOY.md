@@ -86,6 +86,32 @@ Files uploaded before storage was connected are not moved. Their database rows s
 
 Free Supabase projects pause after a week without activity. Restore the project from the Supabase dashboard if uploads stop working.
 
+## Web push notifications
+
+Job alerts, booking updates and reminders are also sent as phone notifications through the browser's own push service (free, no SMS). Push is switched on only when the two VAPID keys are set.
+
+1. **Generate the keys** once, on your computer:
+   ```bash
+   cd backend
+   .venv/Scripts/python manage.py generate_vapid_keys
+   ```
+   It prints `VAPID_PUBLIC_KEY=…` and `VAPID_PRIVATE_KEY=…`.
+2. **Set them on `skillpass-api`** in Render (*Environment*), then save and redeploy:
+
+   | Variable | Value |
+   |---|---|
+   | `VAPID_PUBLIC_KEY` | The public key |
+   | `VAPID_PRIVATE_KEY` | The private key |
+   | `VAPID_SUBJECT` | Optional. Defaults to the web app URL. A `mailto:` address also works. |
+
+3. **Check it.** Open the web app on an Android phone in Chrome, log in, and tap **Turn on alerts**. Then trigger a notification (for example, book that user as a worker) and lock the phone. The alert should appear.
+
+Keep the private key only in Render. Anyone who has it can send notifications that look like SkillPass. If it leaks, generate a new pair and replace both keys; every user then has to tap **Turn on alerts** again. Do not change the keys otherwise, for the same reason.
+
+On iPhone, alerts work only after the user adds SkillPass to the Home Screen (Share → Add to Home Screen) and opens it from there. The app shows this hint.
+
+The API only sends to known push services (Google, Mozilla, Apple, Microsoft) and removes a phone's subscription when the push service says it has expired. Logging out removes the subscription for that phone.
+
 ## Running the production settings locally
 
 ```bash

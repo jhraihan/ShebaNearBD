@@ -2,6 +2,7 @@ import { BellRing, CalendarCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Navigate } from 'react-router';
 import { getErrorMessage } from '@/api/errors';
+import { PushPrompt } from '@/components/domain';
 import { Card, EmptyState, ErrorState, LoadingState, useToast } from '@/components/ui';
 import { useScreenVoice } from '@/hooks/assistance';
 import { useUpdateMyWorkerProfile, useWorkerDashboard } from '@/hooks/workers';
@@ -39,6 +40,8 @@ export default function WorkerHomePage() {
       <h1 className="text-2xl font-bold text-navy-700">
         {t('home.greeting', { name: profile.display_name })}
       </h1>
+
+      <PushPrompt size="xl" />
 
       <AvailabilityToggle
         status={
