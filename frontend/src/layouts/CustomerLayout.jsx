@@ -1,4 +1,12 @@
-import { CalendarCheck, Heart, LayoutDashboard, LogOut, PlusCircle, Search } from 'lucide-react';
+import {
+  CalendarCheck,
+  Heart,
+  LayoutDashboard,
+  LogOut,
+  PlusCircle,
+  Search,
+  UserRound,
+} from 'lucide-react';
 import { Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet } from 'react-router';
@@ -19,6 +27,7 @@ export default function CustomerLayout() {
     { to: '/customer/requests/new', label: t('nav.newRequest'), icon: PlusCircle },
     { to: '/customer/bookings', label: t('nav.bookings'), icon: CalendarCheck },
     { to: '/customer/favourites', label: t('nav.favourites'), icon: Heart },
+    { to: '/account', label: t('nav.account'), icon: UserRound },
   ];
 
   return (
