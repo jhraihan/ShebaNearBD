@@ -1,6 +1,6 @@
 import { BadgeCheck, BriefcaseBusiness, ShieldCheck, Star } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { FloatingChip, WorkerCrew } from '@/components/domain';
+import { FloatingChip, SpeechBubble, WorkerCrew } from '@/components/domain';
 import { formatNumber } from '@/lib/format';
 import HeroSearch from './HeroSearch';
 
@@ -61,7 +61,12 @@ export default function HeroSection() {
         </div>
 
         <WorkerCrew className="animate-fade-up [animation-delay:200ms]">
-          <FloatingChip className="top-[22%] left-[-2%] sm:left-[4%]" depth={30} delay={0}>
+          <SpeechBubble className="top-[17%] left-[36%]">{t('landing.greeting')}</SpeechBubble>
+          <FloatingChip
+            className="bottom-[-6%] left-0 sm:top-[33%] sm:bottom-auto sm:left-[-2%]"
+            depth={30}
+            delay={0}
+          >
             <BadgeCheck className="size-5 text-mint-500" aria-hidden="true" />
             {t('landing.passport.idVerified')}
           </FloatingChip>
@@ -69,7 +74,11 @@ export default function HeroSection() {
             <Star className="size-5 fill-electric-400 text-electric-400" aria-hidden="true" />
             {number(4.8, { maximumFractionDigits: 1 })} {t('landing.passport.rating')}
           </FloatingChip>
-          <FloatingChip className="right-[-2%] bottom-[22%] sm:right-[2%]" depth={24} delay={-4200}>
+          <FloatingChip
+            className="right-0 bottom-[-6%] sm:top-[27%] sm:right-[-3%] sm:bottom-auto"
+            depth={24}
+            delay={-4200}
+          >
             <ShieldCheck className="size-5 text-brand-500" aria-hidden="true" />
             {t('landing.passport.trust')} {number(92)}
           </FloatingChip>
