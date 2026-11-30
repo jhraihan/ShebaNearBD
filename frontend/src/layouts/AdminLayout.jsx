@@ -1,4 +1,4 @@
-import { FileCheck2, Flag, LayoutDashboard, LogOut, Tags, Users } from 'lucide-react';
+import { FileCheck2, Flag, LayoutDashboard, LogOut, Tags, UserRound, Users } from 'lucide-react';
 import { Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet } from 'react-router';
@@ -18,6 +18,7 @@ export default function AdminLayout() {
     { to: '/admin/reports', label: t('nav.reports'), icon: Flag },
     { to: '/admin/users', label: t('nav.users'), icon: Users },
     { to: '/admin/catalog', label: t('nav.catalog'), icon: Tags },
+    { to: '/account', label: t('nav.account'), icon: UserRound },
   ];
 
   return (
