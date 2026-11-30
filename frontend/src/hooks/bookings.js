@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/app/auth-context';
 import {
+  mockAddRequestPhoto,
   mockBookingAction,
   mockCancelRequest,
   mockCreateBooking,
@@ -10,7 +11,10 @@ import {
   mockListBookings,
   mockListRequests,
   mockMatches,
+  mockRemoveRequestPhoto,
+  mockRequestPhoto,
 } from '@/mocks/bookings';
+import { shrinkImage } from '@/lib/images';
 import { api, apiOrMock } from './request';
 
 function useViewerRole() {
@@ -49,15 +53,76 @@ export function useServiceRequest(id) {
   });
 }
 
+function uploadRequestPhoto(requestId, file) {
+  return shrinkImage(file).then((photo) =>
+    apiOrMock(
+      () => {
+        const form = new FormData();
+        form.append('photo', photo);
+        return api.post(`/service-requests/${requestId}/photos/`, form);
+      },
+      () => mockAddRequestPhoto(requestId, photo),
+    ),
+  );
+}
+
+async function uploadAll(requestId, files) {
+  let failed = 0;
+  for (const file of files) {
+    try {
+      await uploadRequestPhoto(requestId, file);
+    } catch {
+      failed += 1;
+    }
+  }
+  return failed;
+}
+
 export function useCreateServiceRequest() {
   const invalidate = useInvalidateBookings();
   return useMutation({
-    mutationFn: (values) =>
-      apiOrMock(
+    mutationFn: async ({ photos = [], ...values }) => {
+      const request = await apiOrMock(
         () => api.post('/service-requests/', values),
         () => mockCreateRequest(values),
+      );
+      const failedPhotos = await uploadAll(request.id, photos);
+      return { ...request, failedPhotos };
+    },
+    onSuccess: invalidate,
+  });
+}
+
+export function useAddRequestPhoto(requestId) {
+  const invalidate = useInvalidateBookings();
+  return useMutation({
+    mutationFn: (file) => uploadRequestPhoto(requestId, file),
+    onSuccess: invalidate,
+  });
+}
+
+export function useRemoveRequestPhoto(requestId) {
+  const invalidate = useInvalidateBookings();
+  return useMutation({
+    mutationFn: (photoId) =>
+      apiOrMock(
+        () => api.delete(`/service-requests/${requestId}/photos/${photoId}/`),
+        () => mockRemoveRequestPhoto(requestId, photoId),
       ),
     onSuccess: invalidate,
+  });
+}
+
+export function useRequestPhoto(photoId) {
+  return useQuery({
+    queryKey: ['request-photos', String(photoId)],
+    queryFn: () =>
+      apiOrMock(
+        () => api.get(`/request-photos/${photoId}/`, { responseType: 'blob' }),
+        () => mockRequestPhoto(photoId),
+      ),
+    staleTime: Infinity,
+    gcTime: 10 * 60 * 1000,
   });
 }
 

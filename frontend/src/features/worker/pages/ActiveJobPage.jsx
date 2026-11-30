@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 import { getErrorMessage } from '@/api/errors';
-import { CategoryIcon } from '@/components/domain';
+import { CategoryIcon, RequestPhotos } from '@/components/domain';
 import {
   Alert,
   Button,
@@ -89,6 +89,7 @@ export default function ActiveJobPage() {
           {localName(request.area_detail, i18n.language)}
         </p>
         <p className="text-gray-600">{request.description}</p>
+        <RequestPhotos photos={request.photos} className="pt-2" />
       </Card>
 
       {booking.contact_visible && !finished && (

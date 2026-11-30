@@ -37,7 +37,12 @@
     "offlineText": "Pick another worker, or send your request to every matching worker.",
     "findOthers": "Find other workers",
     "requestAll": "Send to matching workers",
-    "workerUnavailable": "This worker cannot take this request right now. Check the service and area, or choose another worker."
+    "workerUnavailable": "This worker cannot take this request right now. Check the service and area, or choose another worker.",
+    "photos": "Photos of the problem (optional)",
+    "photosHint": "Up to {{max}} photos. Only you and the worker you book can see them.",
+    "photosFull": "You have added the most photos allowed.",
+    "photosFailed_one": "Your request was sent, but 1 photo could not be uploaded. Add it again from the booking page.",
+    "photosFailed_other": "Your request was sent, but {{count}} photos could not be uploaded. Add them again from the booking page."
   },
   "matches": {
     "title": "Matching workers",
@@ -97,7 +102,9 @@
     "time": "Time",
     "area": "Area",
     "address": "Address",
-    "problem": "Problem"
+    "problem": "Problem",
+    "photos": "Photos",
+    "addPhoto": "Add a photo"
   },
   "review": {
     "title": "Rate this job",

@@ -110,7 +110,8 @@
     "declined": "You turned down the request",
     "privacy": "The customer's address and phone appear after you accept.",
     "notPending": "This request has already been answered.",
-    "openJob": "Open the job"
+    "openJob": "Open the job",
+    "photos": "Photos from the customer"
   },
   "active": {
     "call": "Call",

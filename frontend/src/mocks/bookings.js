@@ -67,6 +67,7 @@ function makeRequest({ category, skillSlugs = [], area, description, date, slot 
     address_detail: 'House 12, Road 3, Section 10',
     preferred_date: daysFromToday(date),
     preferred_slot: slot,
+    photos: [],
     status: 'OPEN',
     created_at: hoursAgo(5),
   };
@@ -448,4 +449,39 @@ export function mockSetBookingOutcome(id, outcome, note) {
   });
   booking.status = outcome;
   booking.closed_at = new Date().toISOString();
+}
+
+let nextPhotoId = 500;
+const photoFiles = new Map();
+const PLACEHOLDER_PHOTO = new Blob(
+  [
+    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#bae6fd"/><path d="M60 240l90-110 70 80 50-50 70 80z" fill="#0ea5e9"/></svg>',
+  ],
+  { type: 'image/svg+xml' },
+);
+
+requests[0]?.photos.push({ id: 401, created_at: hoursAgo(5) });
+
+export function mockAddRequestPhoto(requestId, file) {
+  const request = requests.find((r) => String(r.id) === String(requestId));
+  if (!request) return mockError(404, 'Not found.', {}, { code: 'not_found' });
+  if (request.photos.length >= 3) {
+    return mockError(400, 'Add at most 3 photos.', { photo: ['Add at most 3 photos.'] });
+  }
+  const photo = { id: (nextPhotoId += 1), created_at: new Date().toISOString() };
+  request.photos.push(photo);
+  photoFiles.set(photo.id, file);
+  return mockRequest(photo);
+}
+
+export function mockRemoveRequestPhoto(requestId, photoId) {
+  const request = requests.find((r) => String(r.id) === String(requestId));
+  if (request) request.photos = request.photos.filter((p) => p.id !== Number(photoId));
+  photoFiles.delete(Number(photoId));
+  return mockRequest(null);
+}
+
+export function mockRequestPhoto(photoId) {
+  const file = photoFiles.get(Number(photoId)) ?? PLACEHOLDER_PHOTO;
+  return new Promise((resolve) => setTimeout(() => resolve(file), 200));
 }

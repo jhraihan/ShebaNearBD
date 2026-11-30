@@ -1,3 +1,5 @@
+import uuid
+
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
@@ -5,6 +7,7 @@ from django.db.models import Q
 from apps.catalog.models import Area, ServiceCategory, Skill
 from apps.workers.models import WorkerProfile
 from common.models import TimeStampedModel
+from common.storage import private_storage
 
 
 class ServiceRequest(TimeStampedModel):
@@ -37,6 +40,24 @@ class ServiceRequest(TimeStampedModel):
 
     def __str__(self):
         return f"Request #{self.pk} ({self.category})"
+
+
+def request_photo_path(photo, filename):
+    return f"requests/{photo.service_request_id}/{uuid.uuid4().hex}.jpg"
+
+
+class RequestPhoto(models.Model):
+    service_request = models.ForeignKey(
+        ServiceRequest, on_delete=models.CASCADE, related_name="photos"
+    )
+    file = models.FileField(upload_to=request_photo_path, storage=private_storage)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["pk"]
+
+    def __str__(self):
+        return f"Photo #{self.pk} for request #{self.service_request_id}"
 
 
 class Booking(TimeStampedModel):

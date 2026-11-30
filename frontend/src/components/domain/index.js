@@ -5,6 +5,7 @@ export { default as NewJobAlert } from './NewJobAlert';
 export { default as NotificationItem } from './NotificationItem';
 export { default as OfflineBanner } from './OfflineBanner';
 export { default as ReadAloudButton } from './ReadAloudButton';
+export { default as RequestPhotos } from './RequestPhotos';
 export { default as ReviewCard } from './ReviewCard';
 export { default as StarRating } from './StarRating';
 export { default as StatusTag } from './StatusTag';

@@ -157,7 +157,8 @@
     "not_found": "We could not find that. It may have been removed.",
     "permission_denied": "You do not have permission to do this.",
     "not_authenticated": "Please log in again.",
-    "account_inactive": "This account is not active."
+    "account_inactive": "This account is not active.",
+    "request_closed": "This request is closed, so its photos cannot be changed."
   },
   "worker": {
     "availability": {
@@ -374,5 +375,11 @@
     "saved": "Saved",
     "added": "Worker saved",
     "removed": "Removed from saved"
+  },
+  "photos": {
+    "title": "Problem photo",
+    "open": "Open photo {{number}}",
+    "remove": "Remove photo {{number}}",
+    "loadError": "Could not load this photo"
   }
 }

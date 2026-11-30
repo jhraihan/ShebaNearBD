@@ -209,12 +209,16 @@ class WorkerDashboardView(APIView):
         profile = with_relations(
             WorkerProfile.objects.filter(pk=services.profile_for(request.user).pk)
         ).get()
-        bookings = Booking.objects.filter(worker=profile).select_related(
-            "customer",
-            "worker__user",
-            "review",
-            "service_request__category",
-            "service_request__area",
+        bookings = (
+            Booking.objects.filter(worker=profile)
+            .select_related(
+                "customer",
+                "worker__user",
+                "review",
+                "service_request__category",
+                "service_request__area",
+            )
+            .prefetch_related("service_request__skills", "service_request__photos")
         )
         pending = bookings.filter(status=Booking.Status.PENDING)
         in_hand = [s for s in Booking.ACTIVE_STATUSES if s != Booking.Status.PENDING]
