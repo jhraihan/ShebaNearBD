@@ -1,4 +1,4 @@
-# Contributing to SkillPass BD
+# Contributing to ShebaNear
 
 ## Who owns what
 

@@ -1,6 +1,6 @@
 # Worker guide (কর্মী গাইড)
 
-For workers, and for the friends, family or SkillPass staff who help them get started. The app is in Bengali by default; button names are shown here in Bengali with English in brackets.
+For workers, and for the friends, family or ShebaNear staff who help them get started. The app is in Bengali by default; button names are shown here in Bengali with English in brackets.
 
 ## Bottom bar
 
@@ -12,7 +12,7 @@ Four buttons are always at the bottom: **হোম** (Home), **কাজ** (Jobs
 2. Enter your name and mobile number.
 3. Choose a **6-digit PIN**. Do not use easy numbers like `123456` or the end of your phone number.
 
-If you cannot do this alone, a SkillPass admin can create the account and give you a temporary PIN. Sign in with it and choose your own PIN.
+If you cannot do this alone, a ShebaNear admin can create the account and give you a temporary PIN. Sign in with it and choose your own PIN.
 
 ## 2. Set up your profile
 
@@ -67,4 +67,4 @@ From the home screen open **আমার রিভিউ** (My reviews) to see y
 
 - Sit with the worker and let them press the buttons themselves.
 - Turn on the phone's Bengali text-to-speech (Google TTS) so 🔊 works.
-- Add SkillPass to the home screen: browser menu → **Add to Home screen**. It then opens like an app.
+- Add ShebaNear to the home screen: browser menu → **Add to Home screen**. It then opens like an app.

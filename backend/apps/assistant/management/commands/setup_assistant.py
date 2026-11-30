@@ -5,7 +5,7 @@ from django.core.management.base import BaseCommand, CommandError
 from apps.assistant.prompts import SYSTEM_PROMPT
 from apps.assistant.tools import TOOL_DEFINITIONS
 
-AGENT_NAME = "SkillPass Assistant"
+AGENT_NAME = "ShebaNear Assistant"
 
 
 class Command(BaseCommand):

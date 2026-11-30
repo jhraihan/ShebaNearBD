@@ -1,4 +1,4 @@
-# Deploying SkillPass BD
+# Deploying ShebaNear
 
 This guide puts the whole app online for a demo using [Render](https://render.com) (free plan) and GitHub Actions. You need a Render account linked to the GitHub repository.
 
@@ -106,63 +106,68 @@ Job alerts, booking updates and reminders are also sent as phone notifications t
 
 3. **Check it.** Open the web app on an Android phone in Chrome, log in, and tap **Turn on alerts**. Then trigger a notification (for example, book that user as a worker) and lock the phone. The alert should appear.
 
-Keep the private key only in Render. Anyone who has it can send notifications that look like SkillPass. If it leaks, generate a new pair and replace both keys; every user then has to tap **Turn on alerts** again. Do not change the keys otherwise, for the same reason.
+Keep the private key only in Render. Anyone who has it can send notifications that look like ShebaNear. If it leaks, generate a new pair and replace both keys; every user then has to tap **Turn on alerts** again. Do not change the keys otherwise, for the same reason.
 
-On iPhone, alerts work only after the user adds SkillPass to the Home Screen (Share → Add to Home Screen) and opens it from there. The app shows this hint.
+On iPhone, alerts work only after the user adds ShebaNear to the Home Screen (Share → Add to Home Screen) and opens it from there. The app shows this hint.
 
 The API only sends to known push services (Google, Mozilla, Apple, Microsoft) and removes a phone's subscription when the push service says it has expired. Logging out removes the subscription for that phone.
 
 ## AI assistant
 
-The chat assistant ("Ask SkillPass") has two modes:
+The chat assistant ("Ask ShebaNear") has three modes:
 
-- **Demo mode (free, on by default).** Simple rule-based answers: it spots the service and area in Bangla or English, searches real workers, lists the user's own bookings and explains trust scores. No AI and no cost. Set `ASSISTANT_DEMO=false` to hide the assistant completely.
-- **AI mode (paid).** Claude through Anthropic's Managed Agents API. It switches on automatically, replacing demo mode, once every setting below is in place.
+- **Demo mode (free, on by default).** Simple rule-based answers: it spots the service and area in Bangla or English, searches real workers, lists the user's own bookings and explains trust scores. No AI. Set `ASSISTANT_DEMO=false` to hide the assistant completely.
+- **AI mode with Google Gemini (free tier, the default AI).** Real AI answers through the Gemini API. Replaces demo mode once it is set up.
+- **AI mode with Claude (paid).** Set `ASSISTANT_PROVIDER=claude` and follow *Using Claude instead* below.
 
-What it can do: find services and workers, explain trust scores, and read the signed-in user's own bookings. It cannot book, cancel or change anything, and its tools never return phone numbers, addresses or PINs.
+In AI mode it can find services and workers, explain trust scores and read the signed-in user's own bookings. It cannot book, cancel or change anything, and its tools never return phone numbers, addresses or PINs.
 
-### 1. Anthropic account and key
+### Set up Gemini (free)
 
-1. Sign up at https://console.anthropic.com, add billing, and set a **monthly spend limit** (*Settings → Limits*), for example $10.
-2. Create an API key (*Settings → API keys*).
+1. Open https://aistudio.google.com/apikey, sign in with a Google account and click **Create API key**. No card is needed for the free tier.
+2. On `skillpass-api` in Render (*Environment*), add:
 
-**Keep the key only in Render and on your own computer.** Never commit it or paste it in chat. Anyone with it can spend your credit. If it leaks, delete it in the Console and create a new one.
+   | Variable | Value |
+   |---|---|
+   | `GEMINI_API_KEY` | The key from step 1 |
+   | `ASSISTANT_ENABLED` | `true` |
+   | `GEMINI_MODEL` | Optional. Default `gemini-3.6-flash`. Use `gemini-3.5-flash-lite` if you hit the free limits often. |
+   | `ASSISTANT_DAILY_LIMIT` | Optional. Messages per user per day, default `30` |
 
-### 2. Create the assistant once (on your computer)
+3. Change the **Start Command** (*Settings → Build & Deploy*) so one slow answer does not block other users:
 
-```bash
-cd backend
-set ANTHROPIC_API_KEY=<your key>
-.venv/Scripts/python manage.py setup_assistant
-```
+   ```bash
+   python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --worker-class gthread --threads 4 --timeout 120
+   ```
 
-It prints `ASSISTANT_ENVIRONMENT_ID=…` and `ASSISTANT_AGENT_ID=…`. Run it only once. To change the assistant's instructions or tools later, set those two IDs as well and run the same command again: it updates the existing assistant instead of creating a new one.
+4. Save and deploy. Log in as a customer, tap **Ask ShebaNear**, and check that the **Demo** badge is gone.
 
-### 3. Set the variables on `skillpass-api` in Render
+Things to know about the free tier:
+- Google may use free-tier prompts and answers to improve its products. The assistant's tools never send phone numbers, addresses or PINs, and the chat panel asks users not to type them, but do not use the free tier for real customer data at scale.
+- It has per-minute and per-day request limits (shown in Google AI Studio). When they are hit, users see "Too many questions right now. Please wait a minute."
+- The chat keeps the last 10 questions and answers per user so it remembers context; *Start a new chat* clears them.
 
-| Variable | Value |
-|---|---|
-| `ANTHROPIC_API_KEY` | Your API key |
-| `ASSISTANT_AGENT_ID` | From step 2 |
-| `ASSISTANT_ENVIRONMENT_ID` | From step 2 |
-| `ASSISTANT_ENABLED` | `true` |
-| `ASSISTANT_DAILY_LIMIT` | Optional. Messages per user per day, default `30` |
-| `ASSISTANT_SESSION_BUDGET_CENTS` | Optional. Spend cap per chat in US cents, default `100` ($1) |
+Keep the key only in Render. Never commit it or paste it in chat. If it leaks, delete it in Google AI Studio and create a new one.
 
-Also change the **Start Command** (*Settings → Build & Deploy*) so one long answer does not block other users:
+### Using Claude instead (paid)
 
-```bash
-python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --worker-class gthread --threads 4 --timeout 120
-```
+1. Sign up at https://platform.claude.com, add billing, set a **monthly spend limit**, and create an API key.
+2. Create the assistant once on your computer:
+   ```powershell
+   cd backend
+   $env:ANTHROPIC_API_KEY = Read-Host "Paste your Anthropic key"
+   .venv\Scripts\python manage.py setup_assistant
+   ```
+   It prints `ASSISTANT_ENVIRONMENT_ID=…` and `ASSISTANT_AGENT_ID=…`. To change the instructions later, set both IDs and run it again; it updates the same assistant.
+3. In Render set `ASSISTANT_PROVIDER=claude`, `ANTHROPIC_API_KEY`, `ASSISTANT_AGENT_ID`, `ASSISTANT_ENVIRONMENT_ID` and `ASSISTANT_ENABLED=true`. Optional: `ASSISTANT_SESSION_BUDGET_CENTS` (spend cap per chat, default `100` = $1). Use the same Start Command as above.
 
-Save and deploy. Log in as a customer: an **Ask SkillPass** button appears at the bottom right.
+Each Claude answer costs about 2 US cents.
 
-### Cost and limits
+### Limits and switching off
 
-- Each answer costs about 2 US cents (model tokens), plus a small charge for the time the chat is running.
-- Limits that keep it cheap: the Console spend limit, `ASSISTANT_DAILY_LIMIT` per user, `ASSISTANT_SESSION_BUDGET_CENTS` per chat (a new chat starts after 24 hours), and one message at a time per user.
 - Usage per user and day is in Django admin under *AI assistant → Assistant usages*.
-- To switch it off instantly, set `ASSISTANT_ENABLED=false` and redeploy.
+- One message at a time per user, and `ASSISTANT_DAILY_LIMIT` messages per day.
+- Set `ASSISTANT_ENABLED=false` to go back to demo mode, or `ASSISTANT_DEMO=false` as well to hide the assistant.
 
 ## Running the production settings locally
 
@@ -183,6 +188,6 @@ After the final pull requests are merged:
 ```bash
 git checkout main
 git pull
-git tag -a v1.0 -m "SkillPass BD v1.0"
+git tag -a v1.0 -m "ShebaNear v1.0"
 git push origin v1.0
 ```

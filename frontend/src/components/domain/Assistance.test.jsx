@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { videoSource } from '@/lib/video';
 import { renderPage } from '@/test/utils';
@@ -31,6 +32,26 @@ describe('VoiceInputButton', () => {
     vi.stubGlobal('webkitSpeechRecognition', function Recognition() {});
     renderPage(<VoiceInputButton onText={() => {}} />);
     expect(screen.getByRole('button', { name: 'Speak' })).toBeInTheDocument();
+  });
+});
+
+describe('VoiceInputButton errors', () => {
+  it('explains why voice typing failed', async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal(
+      'webkitSpeechRecognition',
+      class {
+        start() {
+          setTimeout(() => this.onerror?.({ error: 'network' }), 0);
+        }
+        abort() {}
+      },
+    );
+    renderPage(<VoiceInputButton onText={() => {}} />);
+
+    await user.click(screen.getByRole('button', { name: 'Speak' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Google Chrome or Edge');
   });
 });
 

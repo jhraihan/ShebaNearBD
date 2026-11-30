@@ -181,6 +181,9 @@ VAPID_PRIVATE_KEY = env("VAPID_PRIVATE_KEY", default="")
 VAPID_SUBJECT = env("VAPID_SUBJECT", default="https://skillpass-web-846w.onrender.com")
 PUSH_IN_BACKGROUND = env.bool("PUSH_IN_BACKGROUND", default=True)
 
+ASSISTANT_PROVIDER = env("ASSISTANT_PROVIDER", default="gemini")
+GEMINI_API_KEY = env("GEMINI_API_KEY", default="")
+GEMINI_MODEL = env("GEMINI_MODEL", default="gemini-3.6-flash")
 ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY", default="")
 ASSISTANT_ENABLED = env.bool("ASSISTANT_ENABLED", default=False)
 ASSISTANT_DEMO = env.bool("ASSISTANT_DEMO", default=True)
@@ -201,7 +204,7 @@ PUSH_ENDPOINT_HOSTS = (
 )
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "SkillPass BD API",
+    "TITLE": "ShebaNear API",
     "DESCRIPTION": (
         "Digital professional identity and verified work history platform "
         "for informal skilled workers in Bangladesh.\n\n"

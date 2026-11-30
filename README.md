@@ -1,4 +1,4 @@
-# SkillPass BD
+# ShebaNear
 
 A digital professional identity and verified work history platform for Bangladesh's informal skilled workers — electricians, plumbers, AC technicians, mechanics, painters, cleaners and more.
 
@@ -8,7 +8,7 @@ Each worker gets a **"skill passport"**: verified identity, structured skills, c
 
 ## Features
 
-- **Worker SkillPass profiles** — skills, experience, service areas, availability, badges
+- **Worker ShebaNear profiles** — skills, experience, service areas, availability, badges
 - **Search & matching** — find workers by skill, area, trust score and availability
 - **Bookings** — request → match → book → accept → on the way → start → complete → confirm
 - **Verified work history** — every customer-confirmed job becomes permanent evidence

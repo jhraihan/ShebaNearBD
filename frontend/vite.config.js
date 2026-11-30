@@ -8,9 +8,9 @@ const pwa = VitePWA({
   registerType: 'autoUpdate',
   includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
   manifest: {
-    name: 'SkillPass BD',
-    short_name: 'SkillPass',
-    description: 'স্কিলপাস বিডি — দক্ষ কর্মীদের যাচাই করা প্রোফাইল ও কাজের ইতিহাস',
+    name: 'ShebaNear',
+    short_name: 'ShebaNear',
+    description: 'সেবানিয়ার — দক্ষ কর্মীদের যাচাই করা প্রোফাইল ও কাজের ইতিহাস',
     lang: 'bn',
     start_url: '/',
     scope: '/',

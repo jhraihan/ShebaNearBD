@@ -39,14 +39,14 @@ describe('assistant chat', () => {
   it('stays hidden while the assistant is off', () => {
     state.status = { enabled: false };
     renderPage(<AssistantChat />, { user: customer });
-    expect(screen.queryByRole('button', { name: /Ask SkillPass/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Ask ShebaNear/ })).not.toBeInTheDocument();
   });
 
   it('opens and sends a suggested question', async () => {
     const user = userEvent.setup();
     renderPage(<AssistantChat />, { user: customer });
 
-    await user.click(screen.getByRole('button', { name: /Ask SkillPass/ }));
+    await user.click(screen.getByRole('button', { name: /Ask ShebaNear/ }));
     await user.click(screen.getByRole('button', { name: 'My AC is not cooling' }));
 
     expect(state.chat.send).toHaveBeenCalledWith('My AC is not cooling');
@@ -61,7 +61,7 @@ describe('assistant chat', () => {
     ]);
     renderPage(<AssistantChat />, { user: customer });
 
-    await user.click(screen.getByRole('button', { name: /Ask SkillPass/ }));
+    await user.click(screen.getByRole('button', { name: /Ask ShebaNear/ }));
 
     expect(screen.getByText('Try Rahim.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Book' })).toHaveAttribute(
@@ -77,7 +77,7 @@ describe('assistant chat', () => {
     ]);
     renderPage(<AssistantChat />, { user: worker });
 
-    await user.click(screen.getByRole('button', { name: /Ask SkillPass/ }));
+    await user.click(screen.getByRole('button', { name: /Ask ShebaNear/ }));
 
     expect(screen.getByRole('link', { name: 'Rahim Uddin' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Book' })).not.toBeInTheDocument();
@@ -90,7 +90,7 @@ describe('assistant chat', () => {
     ]);
     renderPage(<AssistantChat />, { user: customer });
 
-    await user.click(screen.getByRole('button', { name: /Ask SkillPass/ }));
+    await user.click(screen.getByRole('button', { name: /Ask ShebaNear/ }));
 
     expect(screen.getByText(/The assistant is busy right now/)).toBeInTheDocument();
   });

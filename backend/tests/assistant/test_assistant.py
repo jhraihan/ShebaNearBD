@@ -64,6 +64,7 @@ class FakeClient:
 @pytest.fixture
 def enabled(settings):
     settings.ASSISTANT_ENABLED = True
+    settings.ASSISTANT_PROVIDER = "claude"
     settings.ANTHROPIC_API_KEY = "test-key"
     settings.ASSISTANT_AGENT_ID = "agent_1"
     settings.ASSISTANT_ENVIRONMENT_ID = "env_1"
