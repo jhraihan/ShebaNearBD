@@ -22,6 +22,7 @@ Status of each item for v1.0. "Test" names the automated test that proves it, wh
 | Address and phone hidden until a booking is accepted | Done | `contact_visible`. `tests/bookings` |
 | Verification documents are private | Done | Stored in a separate private bucket (or outside `MEDIA_ROOT` locally), random file names, no public URL; streamed only to the owner and admins with `Cache-Control: private, no-store`. `tests/verification/test_review.py` |
 | Push notifications go only to real push services | Done | Subscription endpoints must be HTTPS on Google, Mozilla, Apple or Microsoft push hosts; expired ones are removed; logout removes the device. `tests/notifications/test_push.py` |
+| AI assistant is read-only and private | Done | Its tools only read public worker data and the caller's own bookings, never phone numbers, addresses or PINs; it cannot change anything. Daily message cap, per-chat spend cap, one message at a time. `tests/assistant` |
 | Admin-only actions | Done | Approve/reject, resolve reports, suspend, reset credentials, onboarding, stats. Tested per app. |
 | Admins cannot suspend or reset themselves | Done | `tests/accounts/test_admin_users.py` |
 | Reporter identity hidden from the reported person | Done | Only admins see `reporter`. `tests/reports/test_create.py` |

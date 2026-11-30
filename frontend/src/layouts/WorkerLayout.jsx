@@ -2,6 +2,7 @@ import { ClipboardList, House, LifeBuoy, LogOut, UserRound } from 'lucide-react'
 import { Suspense, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet } from 'react-router';
+import AssistantChat from '@/components/domain/AssistantChat';
 import { useAuth } from '@/app/auth-context';
 import LanguageSwitcher from '@/components/app/LanguageSwitcher';
 import Logo from '@/components/app/Logo';
@@ -54,6 +55,7 @@ export default function WorkerLayout() {
             <Outlet />
           </Suspense>
         </main>
+        <AssistantChat className="bottom-24" />
 
         <nav
           aria-label={t('nav.mainMenu')}

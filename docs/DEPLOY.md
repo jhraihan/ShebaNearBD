@@ -112,6 +112,55 @@ On iPhone, alerts work only after the user adds SkillPass to the Home Screen (Sh
 
 The API only sends to known push services (Google, Mozilla, Apple, Microsoft) and removes a phone's subscription when the push service says it has expired. Logging out removes the subscription for that phone.
 
+## AI assistant
+
+The chat assistant ("Ask SkillPass") uses Claude through Anthropic's Managed Agents API. It is **off** until every setting below is in place, so the app works the same without it.
+
+What it can do: find services and workers, explain trust scores, and read the signed-in user's own bookings. It cannot book, cancel or change anything, and its tools never return phone numbers, addresses or PINs.
+
+### 1. Anthropic account and key
+
+1. Sign up at https://console.anthropic.com, add billing, and set a **monthly spend limit** (*Settings → Limits*), for example $10.
+2. Create an API key (*Settings → API keys*).
+
+**Keep the key only in Render and on your own computer.** Never commit it or paste it in chat. Anyone with it can spend your credit. If it leaks, delete it in the Console and create a new one.
+
+### 2. Create the assistant once (on your computer)
+
+```bash
+cd backend
+set ANTHROPIC_API_KEY=<your key>
+.venv/Scripts/python manage.py setup_assistant
+```
+
+It prints `ASSISTANT_ENVIRONMENT_ID=…` and `ASSISTANT_AGENT_ID=…`. Run it only once. To change the assistant's instructions or tools later, set those two IDs as well and run the same command again: it updates the existing assistant instead of creating a new one.
+
+### 3. Set the variables on `skillpass-api` in Render
+
+| Variable | Value |
+|---|---|
+| `ANTHROPIC_API_KEY` | Your API key |
+| `ASSISTANT_AGENT_ID` | From step 2 |
+| `ASSISTANT_ENVIRONMENT_ID` | From step 2 |
+| `ASSISTANT_ENABLED` | `true` |
+| `ASSISTANT_DAILY_LIMIT` | Optional. Messages per user per day, default `30` |
+| `ASSISTANT_SESSION_BUDGET_CENTS` | Optional. Spend cap per chat in US cents, default `100` ($1) |
+
+Also change the **Start Command** (*Settings → Build & Deploy*) so one long answer does not block other users:
+
+```bash
+python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --worker-class gthread --threads 4 --timeout 120
+```
+
+Save and deploy. Log in as a customer: an **Ask SkillPass** button appears at the bottom right.
+
+### Cost and limits
+
+- Each answer costs about 2 US cents (model tokens), plus a small charge for the time the chat is running.
+- Limits that keep it cheap: the Console spend limit, `ASSISTANT_DAILY_LIMIT` per user, `ASSISTANT_SESSION_BUDGET_CENTS` per chat (a new chat starts after 24 hours), and one message at a time per user.
+- Usage per user and day is in Django admin under *AI assistant → Assistant usages*.
+- To switch it off instantly, set `ASSISTANT_ENABLED=false` and redeploy.
+
 ## Running the production settings locally
 
 ```bash

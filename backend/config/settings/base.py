@@ -41,6 +41,7 @@ LOCAL_APPS = [
     "apps.reports",
     "apps.notifications",
     "apps.audit",
+    "apps.assistant",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -179,6 +180,17 @@ VAPID_PUBLIC_KEY = env("VAPID_PUBLIC_KEY", default="")
 VAPID_PRIVATE_KEY = env("VAPID_PRIVATE_KEY", default="")
 VAPID_SUBJECT = env("VAPID_SUBJECT", default="https://skillpass-web-846w.onrender.com")
 PUSH_IN_BACKGROUND = env.bool("PUSH_IN_BACKGROUND", default=True)
+
+ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY", default="")
+ASSISTANT_ENABLED = env.bool("ASSISTANT_ENABLED", default=False)
+ASSISTANT_AGENT_ID = env("ASSISTANT_AGENT_ID", default="")
+ASSISTANT_ENVIRONMENT_ID = env("ASSISTANT_ENVIRONMENT_ID", default="")
+ASSISTANT_MODEL = env("ASSISTANT_MODEL", default="claude-opus-5-5")
+ASSISTANT_EFFORT = env("ASSISTANT_EFFORT", default="low")
+ASSISTANT_DAILY_LIMIT = env.int("ASSISTANT_DAILY_LIMIT", default=30)
+ASSISTANT_SESSION_BUDGET_CENTS = env.int("ASSISTANT_SESSION_BUDGET_CENTS", default=100)
+ASSISTANT_IDLE_HOURS = 24
+ASSISTANT_TURN_SECONDS = 90
 PUSH_TTL_SECONDS = 60 * 60 * 24
 PUSH_ENDPOINT_HOSTS = (
     "fcm.googleapis.com",
