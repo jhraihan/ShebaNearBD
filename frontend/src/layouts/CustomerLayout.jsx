@@ -38,9 +38,9 @@ export default function CustomerLayout() {
           <div className="ml-auto flex items-center gap-1">
             <NotificationBell />
             <Link
-              to="/account"
-              aria-label={t('nav.account')}
-              title={t('nav.account')}
+              to="/customer/profile"
+              aria-label={t('nav.profile')}
+              title={t('nav.profile')}
               className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-2xl text-gray-700 transition hover:bg-brand-50 hover:text-brand-700"
             >
               <UserRound className="size-5" aria-hidden="true" />

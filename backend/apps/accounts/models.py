@@ -68,6 +68,7 @@ class CustomerProfile(models.Model):
     default_area = models.ForeignKey(
         "catalog.Area", on_delete=models.SET_NULL, blank=True, null=True, related_name="+"
     )
+    photo = models.ImageField(upload_to="customers/photos/", blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

@@ -1,5 +1,6 @@
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
+from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
@@ -7,10 +8,14 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.views import TokenRefreshView
 
+from common.permissions import IsCustomer
+
 from . import services
 from .serializers import (
     AuthResponseSerializer,
     ChangeCredentialSerializer,
+    CustomerPhotoSerializer,
+    CustomerProfileSerializer,
     LoginSerializer,
     LogoutSerializer,
     MeUpdateSerializer,
@@ -108,3 +113,43 @@ class ChangeCredentialView(APIView):
             new=serializer.validated_data["new_password"],
         )
         return Response(tokens)
+
+
+def _customer_profile_response(request):
+    profile = services.customer_profile_for(request.user)
+    serializer = CustomerProfileSerializer(profile, context={"request": request})
+    return Response(serializer.data)
+
+
+class CustomerProfileView(APIView):
+    permission_classes = [IsCustomer]
+
+    @extend_schema(responses=CustomerProfileSerializer)
+    def get(self, request):
+        return _customer_profile_response(request)
+
+    @extend_schema(request=CustomerProfileSerializer, responses=CustomerProfileSerializer)
+    def patch(self, request):
+        profile = services.customer_profile_for(request.user)
+        serializer = CustomerProfileSerializer(profile, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return _customer_profile_response(request)
+
+
+class CustomerPhotoView(APIView):
+    permission_classes = [IsCustomer]
+    parser_classes = [MultiPartParser, FormParser]
+
+    @extend_schema(request=CustomerPhotoSerializer, responses=CustomerProfileSerializer)
+    def post(self, request):
+        serializer = CustomerPhotoSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        profile = services.customer_profile_for(request.user)
+        services.set_customer_photo(profile, serializer.validated_data["photo"])
+        return _customer_profile_response(request)
+
+    @extend_schema(responses={204: None})
+    def delete(self, request):
+        services.remove_customer_photo(services.customer_profile_for(request.user))
+        return Response(status=status.HTTP_204_NO_CONTENT)

@@ -176,5 +176,31 @@
   },
   "bookAgain": {
     "action": "Book again"
+  },
+  "profile": {
+    "title": "My profile",
+    "edit": "Edit name and email",
+    "memberSince": "Member since {{date}}",
+    "changePhoto": "Change photo",
+    "removePhoto": "Remove photo",
+    "photoSaved": "Photo updated",
+    "stats": {
+      "bookings": "Bookings",
+      "active": "In progress",
+      "completed": "Completed",
+      "reviews": "Reviews written",
+      "saved_workers": "Saved workers"
+    },
+    "areaTitle": "My area",
+    "areaHint": "We use this to find workers near you in new requests and the assistant.",
+    "area": "Area",
+    "noArea": "Not set",
+    "saveArea": "Save area",
+    "areaSaved": "Area saved",
+    "links": {
+      "bookings": "My bookings",
+      "saved": "Saved workers",
+      "settings": "Account settings and password"
+    }
   }
 }

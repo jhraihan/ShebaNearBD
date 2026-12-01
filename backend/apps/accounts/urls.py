@@ -12,6 +12,8 @@ urlpatterns = [
     path("auth/logout/", views.LogoutView.as_view(), name="logout"),
     path("auth/me/", views.MeView.as_view(), name="me"),
     path("auth/password/change/", views.ChangeCredentialView.as_view(), name="change-password"),
+    path("customers/me/", views.CustomerProfileView.as_view(), name="customer-profile"),
+    path("customers/me/photo/", views.CustomerPhotoView.as_view(), name="customer-photo"),
     path("admin/stats/", admin_views.AdminStatsView.as_view(), name="admin-stats"),
     path("admin/workers/", admin_views.OnboardWorkerView.as_view(), name="admin-onboard-worker"),
 ]

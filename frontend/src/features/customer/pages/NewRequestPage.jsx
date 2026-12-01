@@ -20,6 +20,7 @@ import {
   useToast,
 } from '@/components/ui';
 import { useCreateServiceRequest } from '@/hooks/bookings';
+import { useCustomerProfile } from '@/hooks/customers';
 import { useAreas, useCategories, useSkills } from '@/hooks/catalog';
 import { useWorker } from '@/hooks/workers';
 import { todayIso } from '@/lib/format';
@@ -58,6 +59,7 @@ export default function NewRequestPage() {
   const worker = workerId ? workerQuery.data : null;
   const { data: allCategories = [] } = useCategories();
   const { data: allAreas = [] } = useAreas();
+  const { data: profile } = useCustomerProfile();
   const createRequest = useCreateServiceRequest();
   const toast = useToast();
   const [photos, setPhotos] = useState([]);
@@ -97,7 +99,12 @@ export default function NewRequestPage() {
   const initialCategory =
     onlyCategory ?? categories.find((c) => String(c.id) === params.get('category'))?.id ?? null;
   const initialArea =
-    onlyArea ?? areas.find((a) => String(a.id) === params.get('area'))?.id?.toString() ?? null;
+    onlyArea ??
+    [params.get('area'), profile?.default_area]
+      .map((wanted) => areas.find((a) => String(a.id) === String(wanted)))
+      .find(Boolean)
+      ?.id?.toString() ??
+    null;
   useEffect(() => {
     if (initialCategory !== null && category === undefined) setValue('category', initialCategory);
   }, [initialCategory, category, setValue]);
