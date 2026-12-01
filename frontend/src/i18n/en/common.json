@@ -449,5 +449,11 @@
     },
     "demoBadge": "Demo",
     "demoNote": "Demo mode: quick answers from ShebaNearBD data. Full AI answers come later."
+  },
+  "access": {
+    "title": "This page is for: {{role}}",
+    "signedInAs": "You are logged in as {{name}} ({{role}}). Log in with the right account to open it.",
+    "switch": "Log in with another account",
+    "home": "Go to my home"
   }
 }

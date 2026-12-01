@@ -1,6 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router';
+import NoAccess from '@/components/app/NoAccess';
 import { LoadingState } from '@/components/ui';
-import { homePathForRole } from '@/lib/constants';
 import { useAuth } from './auth-context';
 
 const SET_PIN_PATH = '/set-pin';
@@ -21,11 +21,7 @@ export function RequireRole({ roles, children }) {
   const { user } = useAuth();
   return (
     <RequireAuth>
-      {user && !roles.includes(user.role) ? (
-        <Navigate to={homePathForRole(user.role)} replace />
-      ) : (
-        (children ?? <Outlet />)
-      )}
+      {user && !roles.includes(user.role) ? <NoAccess roles={roles} /> : (children ?? <Outlet />)}
     </RequireAuth>
   );
 }
