@@ -2,7 +2,7 @@ import re
 
 from apps.catalog.models import Area, ServiceCategory
 
-from .tools import my_bookings, search_workers
+from .tools import my_bookings, saved_area, search_workers
 
 BANGLA = re.compile(r"[ঀ-৿]")
 PHONE_OR_ID = re.compile(r"(?:\+?88)?01\d{9}|\b\d{10,17}\b")
@@ -159,10 +159,6 @@ TEXT = {
         "bn": 'কী সমস্যা আর কোন এলাকায় বলুন, যেমন "মিরপুরে এসি ঠান্ডা হচ্ছে না"। আমি আপনার বুকিং '
         "দেখাতে বা ট্রাস্ট স্কোর বোঝাতেও পারি।",
     },
-    "need_area": {
-        "en": "Which area are you in? For example: {examples}.",
-        "bn": "আপনি কোন এলাকায় থাকেন? যেমন: {examples}।",
-    },
     "need_service": {
         "en": "What needs fixing in {area}? For example AC, plumbing, electrical or painting.",
         "bn": "{area}-তে কী কাজ লাগবে? যেমন এসি, প্লাম্বিং, ইলেকট্রিক বা রং।",
@@ -170,6 +166,16 @@ TEXT = {
     "found": {
         "en": "Top {service} workers in {area}: {names}. Press Book on a card below.",
         "bn": "{area}-তে সেরা {service} কর্মী: {names}। নিচের কার্ড থেকে বুক চাপুন।",
+    },
+    "found_any": {
+        "en": "Top {service} workers: {names}. Press Book on a card below. Tell me your area to "
+        "see workers near you, or save your area in your profile.",
+        "bn": "সেরা {service} কর্মী: {names}। নিচের কার্ড থেকে বুক চাপুন। কাছের কর্মী দেখতে আপনার এলাকা "
+        "বলুন, অথবা প্রোফাইলে এলাকা সেভ করুন।",
+    },
+    "none_any": {
+        "en": "No {service} workers are available yet. Please check again later.",
+        "bn": "এখনো কোনো {service} কর্মী পাওয়া যাচ্ছে না। পরে আবার দেখুন।",
     },
     "none": {
         "en": "No {service} workers in {area} yet. Try a nearby area or search all workers.",
@@ -241,12 +247,17 @@ def _worker_line(worker, language):
 
 
 def _search(user, category, area, language):
-    found = search_workers(user, category.slug, area.slug)["workers"][:MAX_CARDS]
-    values = {"service": _name(category, language), "area": _name(area, language)}
+    area = area or saved_area(user)
+    found = search_workers(user, category.slug, area.slug if area else None)["workers"]
+    found = found[:MAX_CARDS]
+    values = {"service": _name(category, language)}
+    if area:
+        values["area"] = _name(area, language)
     if not found:
-        return _say("none", language, **values), []
+        return _say("none" if area else "none_any", language, **values), []
     names = ", ".join(_worker_line(w, language) for w in found)
-    return _say("found", language, names=names, **values), [w["id"] for w in found]
+    message = "found" if area else "found_any"
+    return _say(message, language, names=names, **values), [w["id"] for w in found]
 
 
 def _booking_line(row, language):
@@ -276,11 +287,8 @@ def answer(user, text):
     if _has(lowered, INTENTS["trust"]):
         return _say("trust", language), []
     category, area = _find_category(lowered), _find_area(lowered)
-    if category and area:
-        return _search(user, category, area, language)
     if category:
-        examples = ", ".join(_name(a, language) for a in Area.objects.all()[:4])
-        return _say("need_area", language, examples=examples), []
+        return _search(user, category, area, language)
     if area:
         return _say("need_service", language, area=_name(area, language)), []
     return _say("help", language), []

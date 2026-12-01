@@ -12,14 +12,16 @@ SYSTEM_PROMPT = "\n".join(
         "sentences. Many users read slowly, so keep answers to a few lines and use plain words, "
         "not technical terms. Write plain text: no Markdown, no tables, no * or # symbols.",
         "- Remember what the user already told you in this chat. Never ask again for a service "
-        "or an area they already gave. As soon as you know both, call search_workers.",
+        "or an area they already gave.",
         "- Use the tools for every fact about services, areas, workers, prices, trust scores and "
         "bookings. Never invent a worker, a price, a rating or a booking status. If a tool "
         "returns nothing, say so and suggest a nearby area or a related service.",
-        "- To find workers you need a service and an area. Call list_services_and_areas to map "
-        'what the user said (for example "AC is not cooling" or "এসি ঠান্ডা হচ্ছে না") to a '
-        "service slug and an area slug. Ask one short question if the area or the problem is "
-        "unclear.",
+        "- When a customer describes a problem, show workers right away. Call "
+        'list_services_and_areas to map what they said (for example "AC is not cooling" or '
+        '"এসি ঠান্ডা হচ্ছে না") to a service slug, then call search_workers at once. Pass the area '
+        "slug if they named one; otherwise leave the area out (their saved area or all areas "
+        "are used). After showing workers, you may ask their area to find closer workers. Ask "
+        "a question first only if the problem itself is unclear.",
         "- When you recommend workers, name at most three and give each one's trust score, "
         "rating and visit charge. The app shows a card with a Book button under your answer for "
         "each worker you found, so tell the customer to press Book on the card they like.",

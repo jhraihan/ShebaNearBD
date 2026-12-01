@@ -1,5 +1,6 @@
 from django.db.models import Min, Q
 
+from apps.accounts.models import CustomerProfile
 from apps.bookings.models import Booking
 from apps.catalog.models import Area, ServiceCategory
 from apps.trust.services import latest_breakdown
@@ -35,19 +36,20 @@ TOOL_DEFINITIONS = [
     ),
     _tool(
         "search_workers",
-        "Find workers who offer a service in an area, best trust score first. Returns at most 5 "
-        "workers with trust score, rating, visit charge, starting price and availability. No "
-        "contact details.",
+        "Find workers who offer a service, best trust score first. Returns at most 5 workers "
+        "with trust score, rating, visit charge, starting price and availability. No contact "
+        "details. The area is optional: leave it out when the user has not said it, and the "
+        "user's saved area is used, or workers from all areas are returned.",
         {
             "category": {"type": "string", "description": "Service category slug, e.g. ac-repair"},
-            "area": {"type": "string", "description": "Area slug, e.g. mirpur"},
+            "area": {"type": "string", "description": "Optional area slug, e.g. mirpur"},
             "skill": {"type": "string", "description": "Optional skill slug to narrow the search"},
             "available_now": {
                 "type": "boolean",
                 "description": "Only workers who are taking jobs right now",
             },
         },
-        ("category", "area"),
+        ("category",),
     ),
     _tool(
         "get_worker",
@@ -116,21 +118,30 @@ def worker_card(worker, starting_price=None):
     }
 
 
-def search_workers(user, category, area, skill=None, available_now=False):
+def saved_area(user):
+    profile = CustomerProfile.objects.filter(user=user).select_related("default_area").first()
+    return profile.default_area if profile else None
+
+
+def search_workers(user, category, area=None, skill=None, available_now=False):
+    if not area:
+        saved = saved_area(user)
+        area = saved.slug if saved else None
     offers = Q(skill_links__skill__category__slug=category)
     if skill:
         offers &= Q(skill_links__skill__slug=skill)
+    workers = _visible().filter(offers)
+    if area:
+        workers = workers.filter(area_links__area__slug=area)
+    if available_now:
+        workers = workers.filter(availability_status=WorkerProfile.Availability.AVAILABLE)
     workers = (
-        _visible()
-        .filter(offers, area_links__area__slug=area)
-        .exclude(availability_status=WorkerProfile.Availability.OFFLINE)
+        workers.exclude(availability_status=WorkerProfile.Availability.OFFLINE)
         .annotate(starting_price=Min("skill_links__starting_price", filter=offers))
         .order_by("-trust_score", "-verified_jobs_count", "display_name")
     )
-    if available_now:
-        workers = workers.filter(availability_status=WorkerProfile.Availability.AVAILABLE)
     found = [worker_card(w, w.starting_price) for w in workers[:MAX_WORKERS]]
-    return {"category": category, "area": area, "count": len(found), "workers": found}
+    return {"category": category, "area": area or "all", "count": len(found), "workers": found}
 
 
 def _findable(worker_id):

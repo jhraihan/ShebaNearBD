@@ -1,9 +1,12 @@
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
+from apps.catalog.models import Area
+
 from .credentials import validate_credential
-from .models import User
+from .models import CustomerProfile, User
 from .phone import normalize_bd_phone
+from .services import customer_stats
 
 
 def _credential_errors(role, credential, *, phone="", user=None):
@@ -112,3 +115,42 @@ class TokenPairSerializer(serializers.Serializer):
 
 class AuthResponseSerializer(TokenPairSerializer):
     user = UserSerializer()
+
+
+class AreaBriefSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Area
+        fields = ["id", "slug", "name_en", "name_bn"]
+
+
+class CustomerProfileSerializer(serializers.ModelSerializer):
+    full_name = serializers.CharField(source="user.full_name", read_only=True)
+    phone = serializers.CharField(source="user.phone", read_only=True)
+    email = serializers.EmailField(source="user.email", read_only=True)
+    member_since = serializers.DateTimeField(source="user.date_joined", read_only=True)
+    photo = serializers.ImageField(read_only=True)
+    default_area = serializers.PrimaryKeyRelatedField(
+        queryset=Area.objects.filter(is_active=True), allow_null=True, required=False
+    )
+    default_area_detail = AreaBriefSerializer(source="default_area", read_only=True)
+    stats = serializers.SerializerMethodField()
+
+    class Meta:
+        model = CustomerProfile
+        fields = [
+            "full_name",
+            "phone",
+            "email",
+            "member_since",
+            "photo",
+            "default_area",
+            "default_area_detail",
+            "stats",
+        ]
+
+    def get_stats(self, profile) -> dict:
+        return customer_stats(profile.user)
+
+
+class CustomerPhotoSerializer(serializers.Serializer):
+    photo = serializers.ImageField()

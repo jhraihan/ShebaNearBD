@@ -6,7 +6,11 @@ from django.db import transaction
 from django.utils import timezone
 from rest_framework import serializers
 
-from apps.workers.services import create_worker_profile
+from apps.bookings.models import Booking
+from apps.reviews.models import Review
+from apps.workers.models import FavouriteWorker
+from apps.workers.services import PHOTO_MAX_BYTES, PHOTO_MAX_SIZE, create_worker_profile
+from common.images import to_jpeg
 
 from .exceptions import AccountLocked, AccountSuspended, InvalidCredentials
 from .models import CustomerProfile, User
@@ -85,3 +89,36 @@ def change_credential(user, *, current, new):
 
 def unlock_users(queryset):
     return queryset.update(locked_at=None, failed_login_count=0, last_failed_login_at=None)
+
+
+FINISHED = (Booking.Status.COMPLETED, Booking.Status.AUTO_CLOSED)
+
+
+def customer_profile_for(user):
+    profile, _ = CustomerProfile.objects.select_related("default_area").get_or_create(user=user)
+    return profile
+
+
+def customer_stats(user):
+    bookings = Booking.objects.filter(customer=user)
+    return {
+        "bookings": bookings.count(),
+        "active": bookings.filter(status__in=Booking.ACTIVE_STATUSES).count(),
+        "completed": bookings.filter(status__in=FINISHED).count(),
+        "reviews": Review.objects.filter(customer=user).count(),
+        "saved_workers": FavouriteWorker.objects.filter(customer=user).count(),
+    }
+
+
+def set_customer_photo(profile, upload):
+    if upload.size > PHOTO_MAX_BYTES:
+        raise serializers.ValidationError({"photo": ["The photo must be 5 MB or smaller."]})
+    content = to_jpeg(upload, max_size=PHOTO_MAX_SIZE, field="photo")
+    if profile.photo:
+        profile.photo.delete(save=False)
+    profile.photo.save(f"customer-{profile.pk}.jpg", content, save=True)
+
+
+def remove_customer_photo(profile):
+    if profile.photo:
+        profile.photo.delete(save=True)
