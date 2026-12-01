@@ -1,18 +1,5 @@
 import { cn } from '@/lib/cn';
-import WorkerFigure from './illustrations/WorkerFigure';
-
-const FIGURES = {
-  customer: {
-    hat: 'hijab',
-    hatColor: '#ff8b7b',
-    shirt: '#7b61ff',
-    skin: '#d9a07a',
-    tool: 'spray',
-    toolColor: '#45d3a2',
-  },
-  worker: { hat: 'helmet', hatColor: '#ffc23d', shirt: '#2b7bf6', tool: 'drill', mustache: true },
-  admin: { hat: 'cap', hatColor: '#1fb989', shirt: '#1fb989', skin: '#b97a50', tool: 'wrench' },
-};
+import Mascot from './illustrations/Mascot';
 
 export function HeroStat({ icon: Icon, label, children, tone = 'bg-brand-200 text-brand-700' }) {
   return (
@@ -30,14 +17,7 @@ export function HeroStat({ icon: Icon, label, children, tone = 'bg-brand-200 tex
   );
 }
 
-export default function DashboardHero({
-  title,
-  subtitle,
-  figure = 'worker',
-  actions,
-  stats,
-  className,
-}) {
+export default function DashboardHero({ title, subtitle, actions, stats, className }) {
   return (
     <section
       className={cn('glass relative isolate overflow-hidden rounded-[2rem] p-5 sm:p-8', className)}
@@ -80,15 +60,9 @@ export default function DashboardHero({
         >
           <div
             aria-hidden="true"
-            className="absolute inset-x-[2%] bottom-[3%] -z-10 aspect-square animate-pop-in rounded-full bg-linear-to-br from-white via-brand-200/80 to-lilac-300/70 shadow-inner ring-4 ring-white/70"
+            className="absolute inset-x-[2%] bottom-[3%] -z-10 aspect-square rounded-full bg-linear-to-br from-white via-brand-200/80 to-lilac-300/70 shadow-inner ring-4 ring-white/70"
           />
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-[-6%] bottom-[-3%] -z-10 aspect-square animate-spin-slow rounded-full border-2 border-dashed border-white/90"
-          />
-          <div className="animate-pop-in [animation-delay:120ms]">
-            <WorkerFigure {...FIGURES[figure]} wave className="w-full" />
-          </div>
+          <Mascot className="w-full" />
         </div>
         {stats && (
           <div className="col-span-2 row-start-2 grid animate-fade-up grid-cols-2 gap-3 [animation-delay:240ms] md:col-span-1 lg:auto-cols-fr lg:grid-flow-col">

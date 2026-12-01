@@ -18,6 +18,6 @@ export { default as VerificationStatus } from './VerificationStatus';
 export { default as VoiceInputButton } from './VoiceInputButton';
 export { default as WorkerCard } from './WorkerCard';
 export { default as WorkHistoryCard } from './WorkHistoryCard';
-export { default as WorkerCrew, FloatingChip, SpeechBubble } from './illustrations/WorkerCrew';
-export { default as WorkerFigure } from './illustrations/WorkerFigure';
+export { default as Mascot } from './illustrations/Mascot';
+export { default as MascotStage, SpeechBubble, StageChip } from './illustrations/MascotStage';
 export { default as DashboardHero, HeroStat } from './DashboardHero';

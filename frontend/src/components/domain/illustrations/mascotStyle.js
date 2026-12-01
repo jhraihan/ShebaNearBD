@@ -3,6 +3,7 @@ export const DARK = '#2b3467';
 export const METAL = '#cdd5ee';
 export const BRAND = '#2b7bf6';
 export const GOLD = '#ffc23d';
+export const MINT = '#1fb989';
 
 export const line = {
   stroke: INK,

@@ -36,7 +36,6 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       <DashboardHero
-        figure="admin"
         title={t('dashboard.title')}
         subtitle={t('dashboard.description')}
         actions={
